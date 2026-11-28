@@ -1,0 +1,368 @@
+ ****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+  Copyright (C) 2014 Synopsys, Inc. All Rights Reserved.                        
+  Unpublished-rights reserved under US copyright laws.
+  This program is protected by law and is subject to the
+  terms and conditions of the license agreement from Synopsys.
+  Use of this program is your acceptance to be bound by the
+  license agreement. HSPICE is the trademark of Synopsys, Inc.
+  Input File: ota_tb.sp                                                         
+  Command line options: ota_tb.sp
+ lic:  
+ lic: FLEXlm: v10.9.8 
+ lic: USER:   iaditya              HOSTNAME: caddy06.stanford.edu 
+ lic: HOSTID:                      PID:      1923588 
+ lic: Using FLEXlm license file: 
+ lic: 27000@cadlic0 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 07-dec-2026/2026.03 
+ lic: 5(in_use)/50(total) FLOATING license(s) on SERVER 27000@cadlic0 
+ lic:   
+  **warning** (ota_tb.sp:16) Global net name, "gnd", in subckt pin list. The pin will be connected to the local net. Recommend to not use global net names in subckt pin lists.
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114 final project - ota - aditya iyer
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xolhiz.                         ota                1.00 
+        2 xolloz.                         ota                1.00 
+ ***************************************************************************
+ *** common model parameters  model name:   0:nmos114. model type:nmos   ***
+ ***************************************************************************
+     names  values   units     names  values   units     names  values   units
+     -----  ------   -----     -----  ------   -----     -----  ------   -----
+
+   1*** geometry parameters ***
+       ld=   0.    meters      lmlt=   1.00                wd=   0.    meters 
+     wmlt=   1.00                xl=   0.    meters        xw=   0.    meters 
+     lref=   0.    meters      wref=   0.    meters      lref=   0.    meters 
+     wref=   0.    meters     xlref=   0.    meters     xwref=   0.    meters 
+     lmin=   1.00u meters      wmin=   2.00u meters      lmax=   1.01u meters 
+     wmax=  10.00m meters 
+
+   2*** threshold voltage parameters ***
+      vto= 500.00m volts        nss=   0.    1/cm**2      tpg=   1.00         
+      phi= 800.00m volts      gamma= 600.00m v**0.5      bulk=  gnd           
+    ngate=   0.    cm**3       nsub= 5.7e+16 1/cm**3   delvto=   0.    volts  
+
+   3*** gate overlap capacitance parameters ***
+     cgbo=   0.    f/meter     cgdo= 500.00p f/meter     cgso= 500.00p f/meter
+     meto=   0.    meters 
+
+   4*** gate capacitance parameters ***
+    capop=   1.00               cf1=   0.    volts        cf2= 100.00m volts  
+      cf3=   1.00  volts        cf4=  50.00               cf5= 666.67m        
+      cf6= 500.00               xqc= 500.00m              tox=  15.01n meters 
+      cox=   2.30m f/m**2 
+
+   5*** diffusion parasitic parameters ***
+      acm=   3.00                is=  10.00f amps          js=   0.    a/m**2 
+      jsw=   0.    amp/m        nds=   1.00               cbd=   0.    farad  
+      cbs=   0.    farad         cj= 100.00u f/m**2      cjsw= 500.00p f/m    
+   cjgate=   0.    f/m           mj= 500.00m             mjsw= 330.00m        
+       pb= 950.00m volts        php= 950.00m volts         tt=   0.    secs   
+     hdif=   1.50u meters      ldif=   0.    meters        rd=   0.    ohms   
+       rs=   0.    ohms         rsh=   0.    ohms/sq       fc=   0.           
+    alpha=   0.                 vcr=   0.    volts      iirat=   0.           
+      rdc=   0.    ohms         rsc=   0.    ohms           n=   1.00         
+     vnds=  -1.00  volts  
+
+   6*** temperature effect parameters ***
+     tlev=   0.               tlevc=   0.                  eg=   1.11  ev     
+     gap1= 702.00u ev/deg      gap2=   1.11k deg          xti=   0.           
+      bex=  -1.50               tcv=   0.    v/deg k      trd=   0.    /deg   
+      trs=   0.    /deg         cta=   0.    /deg         ctp=   0.    /deg   
+
+   7*** noise parameters ***
+       kf=   0.                  af=   1.00              nlev=   2.00         
+   gdsnoi=   1.00         
+
+   ***  level  1  model parameters  ***
+
+   lambda= 100.00m /v            kp=  50.00u a/v**2 
+ ***************************************************************************
+ *** common model parameters  model name:   0:pmos114. model type:pmos   ***
+ ***************************************************************************
+     names  values   units     names  values   units     names  values   units
+     -----  ------   -----     -----  ------   -----     -----  ------   -----
+
+   1*** geometry parameters ***
+       ld=   0.    meters      lmlt=   1.00                wd=   0.    meters 
+     wmlt=   1.00                xl=   0.    meters        xw=   0.    meters 
+     lref=   0.    meters      wref=   0.    meters      lref=   0.    meters 
+     wref=   0.    meters     xlref=   0.    meters     xwref=   0.    meters 
+     lmin=   1.00u meters      wmin=   2.00u meters      lmax=   1.01u meters 
+     wmax=  10.00m meters 
+
+   2*** threshold voltage parameters ***
+      vto=-500.00m volts        nss=   0.    1/cm**2      tpg=   1.00         
+      phi= 800.00m volts      gamma= 600.00m v**0.5      bulk=  gnd           
+    ngate=   0.    cm**3       nsub= 5.7e+16 1/cm**3   delvto=   0.    volts  
+
+   3*** gate overlap capacitance parameters ***
+     cgbo=   0.    f/meter     cgdo= 500.00p f/meter     cgso= 500.00p f/meter
+     meto=   0.    meters 
+
+   4*** gate capacitance parameters ***
+    capop=   1.00               cf1=   0.    volts        cf2= 100.00m volts  
+      cf3=   1.00  volts        cf4=  50.00               cf5= 666.67m        
+      cf6= 500.00               xqc= 500.00m              tox=  15.01n meters 
+      cox=   2.30m f/m**2 
+
+   5*** diffusion parasitic parameters ***
+      acm=   3.00                is=  10.00f amps          js=   0.    a/m**2 
+      jsw=   0.    amp/m        nds=   1.00               cbd=   0.    farad  
+      cbs=   0.    farad         cj= 300.00u f/m**2      cjsw= 350.00p f/m    
+   cjgate=   0.    f/m           mj= 500.00m             mjsw= 330.00m        
+       pb= 950.00m volts        php= 950.00m volts         tt=   0.    secs   
+     hdif=   1.50u meters      ldif=   0.    meters        rd=   0.    ohms   
+       rs=   0.    ohms         rsh=   0.    ohms/sq       fc=   0.           
+    alpha=   0.                 vcr=   0.    volts      iirat=   0.           
+      rdc=   0.    ohms         rsc=   0.    ohms           n=   1.00         
+     vnds=  -1.00  volts  
+
+   6*** temperature effect parameters ***
+     tlev=   0.               tlevc=   0.                  eg=   1.11  ev     
+     gap1= 702.00u ev/deg      gap2=   1.11k deg          xti=   0.           
+      bex=  -1.50               tcv=   0.    v/deg k      trd=   0.    /deg   
+      trs=   0.    /deg         cta=   0.    /deg         ctp=   0.    /deg   
+
+   7*** noise parameters ***
+       kf=   0.                  af=   1.00              nlev=   2.00         
+   gdsnoi=   1.00         
+
+   ***  level  1  model parameters  ***
+
+   lambda= 100.00m /v            kp=  25.00u a/v**2 
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2         
+  Opening plot unit= 15
+ file=ota_tb.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114 final project - ota - aditya iyer
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:vdd     =   5.0000  0:vddi    =   5.0000  0:volinn  =   1.6500 
+ +0:volouthi= 701.9846m 0:voloutlo=   0.      0:vref    =   1.6500 
+ +1:vdni    = 725.8373m 1:vdno2   = 701.9846m 1:vdpo1   = 701.9846m
+ +1:vgn     = 927.8075m 1:vgno1   = 701.9846m 1:vgpi1   =   4.2860 
+ +1:vgpi2   =   4.2860  2:vdni    = 725.8373m 2:vdno2   =   0.     
+ +2:vdpo1   = 701.9846m 2:vgn     = 927.8075m 2:vgno1   = 701.9846m
+ +2:vgpi1   =   4.2860  2:vgpi2   =   4.2860 
+
+
+ **** voltage sources
+
+ subckt                                                         
+ element  0:vac      0:vdd      0:vol      0:voln     0:vref    
+  volts      0.         5.0000     0.         1.6500     1.6500 
+  current  -66.1490u  -66.1490u    6.8708u    0.         0.     
+  power      0.       330.7448u    0.         0.         0.     
+
+     total voltage source power dissipation=  330.7448u       watts
+
+
+
+ **** current sources
+
+ subckt              xolhiz     xolloz    
+ element  0:iol      1:il2      2:il2     
+  volts    701.9846m    4.0722     4.0722 
+  current    0.        10.0000u   10.0000u
+  power      0.       -40.7219u  -40.7219u
+
+
+     total current source power dissipation= -81.4438u       watts
+
+ **** resistors
+
+ subckt   xolhiz     xolhiz     xolloz     xolloz    
+ element  1:rsnso1   1:rsnso2   2:rsnso1   2:rsnso2  
+  r value    1.0000m    1.0000m    1.0000m    1.0000m
+  v drop     6.5493n    6.5493n    6.5493n    0.     
+  current    6.5493u    6.5493u    6.5493u    0.     
+  power     42.8928f   42.8928f   42.8928f    0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xolhiz     xolhiz     xolhiz     xolhiz     xolhiz     xolhiz    
+ element  1:mnr1     1:mnr2     1:mpi1     1:mni1     1:mpi2     1:mni2    
+ model    0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        10.0000u    9.8152u   -4.9076u    4.9076u   -4.9076u    4.9076u
+  ibs        0.         0.         0.        -7.2584f    0.        -7.2584f
+  ibd       -9.2781f   -7.2584f    7.1402f  -42.8598f    7.1402f  -42.8598f
+  vgs      927.8075m  927.8075m -714.0218m  924.1627m -714.0218m  924.1627m
+  vds      927.8075m  725.8373m -714.0218m    3.5601  -714.0218m    3.5601 
+  vbs        0.         0.         0.      -725.8373m    0.      -725.8373m
+  vth      500.0000m  500.0000m -500.0000m  704.4924m -500.0000m  704.4924m
+  vdsat    427.8075m  427.8075m -214.0218m  219.6702m -214.0218m  219.6702m
+  vod      427.8075m  427.8075m -214.0218m  219.6702m -214.0218m  219.6702m
+  beta     109.2781u  107.2584u  214.2804u  203.4021u  214.2804u  203.4021u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        46.7500u   45.8859u   45.8607u   44.6814u   45.8607u   44.6814u
+  gds      915.0965n  915.0965n  458.0532n  361.9126n  458.0532n  361.9126n
+  gmb       15.6804u   15.3906u   15.3821u   10.8516u   15.3821u   10.8516u
+  cdtot      4.6270f    4.7729f   13.5302f    4.4782f   13.5302f    4.4782f
+  cgtot      5.1240f    5.1227f   20.6792f    7.7453f   20.6792f    7.7453f
+  cstot      8.6667f    8.6667f   28.3667f   10.5090f   28.3667f   10.5090f
+  cbtot      8.2729f    8.4201f   22.0077f    7.4669f   22.0077f    7.4669f
+  cgs        4.0667f    4.0667f   16.2667f    6.1000f   16.2667f    6.1000f
+  cgd        1.0057f    1.0045f    4.0175f    1.5328f    4.0175f    1.5328f
+
+
+
+ subckt   xolhiz     xolhiz     xolhiz     xolhiz     xolloz     xolloz    
+ element  1:mpo1     1:mno1     1:mpo2     1:mno2     2:mnr1     2:mnr2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -6.5493u    6.5493u   -6.5493u    6.5493u   10.0000u    9.8152u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       42.9802f   -7.0198f   42.9802f   -7.0198f   -9.2781f   -7.2584f
+  vgs     -714.0218m  701.9846m -714.0218m  701.9846m  927.8075m  927.8075m
+  vds       -4.2980   701.9846m   -4.2980   701.9846m  927.8075m  725.8373m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -500.0000m  500.0000m -500.0000m  500.0000m  500.0000m  500.0000m
+  vdsat   -214.0218m  201.9846m -214.0218m  201.9846m  427.8075m  427.8075m
+  vod     -214.0218m  201.9846m -214.0218m  201.9846m  427.8075m  427.8075m
+  beta     285.9603u  321.0595u  285.9603u  321.0595u  109.2781u  107.2584u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        61.2017u   64.8491u   61.2017u   64.8491u   46.7500u   45.8859u
+  gds      458.0532n  611.9668n  458.0532n  611.9668n  915.0965n  915.0965n
+  gmb       20.5277u   21.7510u   20.5277u   21.7510u   15.6804u   15.3906u
+  cdtot      9.9565f    9.3766f    9.9565f    9.3766f    4.6270f    4.7729f
+  cgtot     20.7671f   15.5252f   20.7671f   15.5252f    5.1240f    5.1227f
+  cstot     28.3667f   20.0000f   28.3667f   20.0000f    8.6667f    8.6667f
+  cbtot     18.3460f   14.4760f   18.3460f   14.4760f    8.2729f    8.4201f
+  cgs       16.2667f   12.2000f   16.2667f   12.2000f    4.0667f    4.0667f
+  cgd        4.1054f    3.0129f    4.1054f    3.0129f    1.0057f    1.0045f
+
+
+
+ subckt   xolloz     xolloz     xolloz     xolloz     xolloz     xolloz    
+ element  2:mpi1     2:mni1     2:mpi2     2:mni2     2:mpo1     2:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -4.9076u    4.9076u   -4.9076u    4.9076u   -6.5493u    6.5493u
+  ibs        0.        -7.2584f    0.        -7.2584f    0.         0.     
+  ibd        7.1402f  -42.8598f    7.1402f  -42.8598f   42.9802f   -7.0198f
+  vgs     -714.0218m  924.1627m -714.0218m  924.1627m -714.0218m  701.9846m
+  vds     -714.0218m    3.5601  -714.0218m    3.5601    -4.2980   701.9846m
+  vbs        0.      -725.8373m    0.      -725.8373m    0.         0.     
+  vth     -500.0000m  704.4924m -500.0000m  704.4924m -500.0000m  500.0000m
+  vdsat   -214.0218m  219.6702m -214.0218m  219.6702m -214.0218m  201.9846m
+  vod     -214.0218m  219.6702m -214.0218m  219.6702m -214.0218m  201.9846m
+  beta     214.2804u  203.4021u  214.2804u  203.4021u  285.9603u  321.0595u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        45.8607u   44.6814u   45.8607u   44.6814u   61.2017u   64.8491u
+  gds      458.0532n  361.9126n  458.0532n  361.9126n  458.0532n  611.9668n
+  gmb       15.3821u   10.8516u   15.3821u   10.8516u   20.5277u   21.7510u
+  cdtot     13.5302f    4.4782f   13.5302f    4.4782f    9.9565f    9.3766f
+  cgtot     20.6792f    7.7453f   20.6792f    7.7453f   20.7671f   15.5252f
+  cstot     28.3667f   10.5090f   28.3667f   10.5090f   28.3667f   20.0000f
+  cbtot     22.0077f    7.4669f   22.0077f    7.4669f   18.3460f   14.4760f
+  cgs       16.2667f    6.1000f   16.2667f    6.1000f   16.2667f   12.2000f
+  cgd        4.0175f    1.5328f    4.0175f    1.5328f    4.1054f    3.0129f
+
+
+
+ subckt   xolloz     xolloz    
+ element  2:mpo2     2:mno2    
+ model    0:pmos114. 0:nmos114.
+ region     Saturati     Linear
+  id        -6.8708u    0.     
+  ibs        0.         0.     
+  ibd       50.0000f    0.     
+  vgs     -714.0218m  701.9846m
+  vds       -5.0000     0.     
+  vbs        0.         0.     
+  vth     -500.0000m  500.0000m
+  vdsat   -214.0218m    0.     
+  vod     -214.0218m  201.9846m
+  beta     300.0000u  300.0000u
+  gam eff  600.0000m  600.0000m
+  gm        64.2065u    0.     
+  gds      458.0532n   60.5954u
+  gmb       21.5355u    0.     
+  cdtot      9.6742f   17.7000f
+  cgtot     20.7844f   20.1124f
+  cstot     28.3667f   17.7000f
+  cbtot     18.0465f   15.9123f
+  cgs       16.2667f    9.9000f
+  cgd        4.1227f    9.9000f
+
+
+
+
+          ***** job concluded
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114 final project - ota - aditya iyer
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: QEMU Virtual CPU version 2.5+
+ cpu MHz	: 2294.608
+  
+ OS:
+ Linux version 4.18.0-553.166.1.el8_10.x86_64 (mockbuild@hou1-build-x86-01.releng.rockylinux.org) (gcc version 8.5.0 20210514 (Red Hat 8.5.0-28) (GCC)) #1 SMP Wed Sep 23 16:00:15 UTC 2026
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    16
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      21 # elements   =      32
+  # resistors   =       4 # capacitors =       0 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       5
+  # curr_srcs   =       3 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      20 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          18
+  dc sweep           0.05         483        1581
+  readin             0.01
+  errchk             0.01
+  setup              0.00
+  output             0.00
+
+
+           peak memory used        172.82 megabytes
+           total cpu time            0.08 seconds
+           total elapsed time        1.21 seconds
+           job started at     23:55:14 11/27/2026
+           job ended   at     23:55:15 11/27/2026
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.98(s)

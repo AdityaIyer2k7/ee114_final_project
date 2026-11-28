@@ -1,0 +1,33 @@
+* "simulator" "HSPICE" 
+* "version" "I-2013.12-SP2 64-BIT"
+* "format" "HSP"
+* "rundate" "23:55:14 11/27/2026 "
+* "netlist" "ota_tb.sp "
+* "runtitle" "* ee114 final project - ota - aditya iyer"
+* time =    0.            
+* temperature =   25.0000        
+*** BEGIN: Saved Operating Point ***                     
+.option 
++ gmindc=   1.0000p       
+.nodeset
++ vdd =   5.0000        
++ vddi =   5.0000        
++ volinn =   1.6500        
++ volouthiz = 701.9846m       
++ voloutloz =   0.            
++ vref =   1.6500        
++ xolhiz.vdni = 725.8373m       
++ xolhiz.vdno2 = 701.9846m       
++ xolhiz.vdpo1 = 701.9846m       
++ xolhiz.vgn = 927.8075m       
++ xolhiz.vgno1 = 701.9846m       
++ xolhiz.vgpi1 =   4.2860        
++ xolhiz.vgpi2 =   4.2860        
++ xolloz.vdni = 725.8373m       
++ xolloz.vdno2 =   0.            
++ xolloz.vdpo1 = 701.9846m       
++ xolloz.vgn = 927.8075m       
++ xolloz.vgno1 = 701.9846m       
++ xolloz.vgpi1 =   4.2860        
++ xolloz.vgpi2 =   4.2860        
+***   END: Saved Operating Point ***                     
