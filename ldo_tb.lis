@@ -1,0 +1,1187 @@
+ ****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+  Copyright (C) 2014 Synopsys, Inc. All Rights Reserved.                        
+  Unpublished-rights reserved under US copyright laws.
+  This program is protected by law and is subject to the
+  terms and conditions of the license agreement from Synopsys.
+  Use of this program is your acceptance to be bound by the
+  license agreement. HSPICE is the trademark of Synopsys, Inc.
+  Input File: ldo_tb.sp                                                         
+  Command line options: ldo_tb.sp
+ lic:  
+ lic: FLEXlm: v10.9.8 
+ lic: USER:   iaditya              HOSTNAME: caddy06.stanford.edu 
+ lic: HOSTID:                      PID:      2232299 
+ lic: Using FLEXlm license file: 
+ lic: 27000@cadlic0 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 07-dec-2026/2026.03 
+ lic: 29(in_use)/50(total) FLOATING license(s) on SERVER 27000@cadlic0 
+ lic:   
+
+ **warning**  runlvl smaller than 5, reset to 5  when accurate turned on
+  **warning** (./ota.sp:16) Global net name, "gnd", in subckt pin list. The pin will be connected to the local net. Recommend to not use global net names in subckt pin lists.
+
+ **warning**  runlvl smaller than 5, reset to 5  when accurate turned on
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xp.                             ldo                1.00 
+        2 xl.                             ldo                1.00 
+        3 xq.                             ldo                1.00 
+        4 xt.                             ldo                1.00 
+        5 xp.xota.                        ota                1.00 
+        6 xl.xota.                        ota                1.00 
+        7 xq.xota.                        ota                1.00 
+        8 xt.xota.                        ota                1.00 
+  **warning** (ldo_tb.sp:49) Capacitance of     1.00     for cbrk is too high. Please verify capacitance value.
+  
+
+ **warning** the following singular supplies were terminated to 1 meg resistor 
+   supply       node1            node2
+  et                      0:t_l              defined in subckt 0                     0:0                defined in subckt 0               
+      
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 5         bypass  = 2         
+  Opening plot unit= 15
+ file=ldo_tb.pa0
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** dc transfer curves tnom=  25.000 temp=  27.000 ******
+ vout_1m=   3.3527 
+ vout_10m=   3.3461 
+ load_reg= 736.6739m
+ iin_1m=  -1.0726m
+ iin_10m= -10.0730m
+ iq_1m=  72.5848u
+ iq_10m=  73.0052u
+ iin_0m= -72.4048u
+ iq=  72.4048u
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.6764  0:fb_p    =   1.6764  0:fb_q    =   1.6777 
+ +0:fb_t    =   1.6764  0:inj     =   0.      0:lp_l    =   3.3528 
+ +0:sense_l =   3.3528  0:t_l     =  -3.3528  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.3528  0:vout_p  =   3.3527  0:vout_q  =   3.3554 
+ +0:vout_t  =   3.3527  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.3733 
+ +1:gate    =   4.3733  2:cz      =   4.3744  2:gate    =   4.3744 
+ +3:cz      =   4.4863  3:gate    =   4.4863  4:cz      =   4.3733 
+ +4:gate    =   4.3733  5:vdni    = 796.4577m 5:vdno2   =   4.3733 
+ +5:vdpo1   = 741.7540m 5:vgn     = 927.5804m 5:vgno1   = 741.7540m
+ +5:vgpi1   =   4.3339  5:vgpi2   =   4.2490  6:vdni    = 796.4644m
+ +6:vdno2   =   4.3744  6:vdpo1   = 741.7393m 6:vgn     = 927.5804m
+ +6:vgno1   = 741.7393m 6:vgpi1   =   4.3339  6:vgpi2   =   4.2490 
+ +7:vdni    = 797.1650m 7:vdno2   =   4.4863  7:vdpo1   = 740.1964m
+ +7:vgn     = 927.5804m 7:vgno1   = 740.1964m 7:vgpi1   =   4.3350 
+ +7:vgpi2   =   4.2482  8:vdni    = 796.4577m 8:vdno2   =   4.3733 
+ +8:vdpo1   = 741.7540m 8:vgn     = 927.5804m 8:vgno1   = 741.7540m
+ +8:vgpi1   =   4.3339  8:vgpi2   =   4.2490 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current   -1.0558m   -1.0726m  -72.4048u   -1.0726m  -16.7638u    0.     
+  power      5.2791m    5.3629m  362.0241u    5.3629m    0.         0.     
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current    0.         0.         0.     
+  power      0.         0.         0.     
+
+     total voltage source power dissipation=   16.3670m       watts
+
+
+
+ **** current sources
+
+ subckt                                               xp.xota    xl.xota   
+ element  0:il_p     0:il_l     0:il_q     0:il_t     5:il2      6:il2     
+  volts      3.3527     3.3528     3.3554     3.3527     4.0724     4.0724 
+  current    1.0000m    1.0000m    0.         1.0000m   10.0000u   10.0000u
+  power     -3.3527m   -3.3528m    0.        -3.3527m  -40.7242u  -40.7242u
+
+ subckt   xq.xota    xt.xota   
+ element  7:il2      8:il2     
+  volts      4.0724     4.0724 
+  current   10.0000u   10.0000u
+  power    -40.7242u  -40.7242u
+
+
+     total current source power dissipation= -10.2211m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.6764     1.6764     0.         1.6764     1.6764     1.6777 
+  current   16.7637u   16.7637u    0.        16.7638u   16.7638u   16.7772u
+  power     28.1022u   28.1022u    0.        28.1026u   28.1026u   28.1474u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.6777     1.6764     1.6764     0.         0.         0.     
+  current   16.7772u   16.7637u   16.7637u    0.         0.         0.     
+  power     28.1474u   28.1022u   28.1022u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:rsnso1   5:rsnso2   6:rsnso1   6:rsnso2   7:rsnso1  
+  r value  732.8000     1.0000m    1.0000m    1.0000m    1.0000m    1.0000m
+  v drop     0.         2.0156n   33.9255n    2.0153n   33.9239n    1.9898n
+  current    0.         2.0156u   33.9255u    2.0153u   33.9239u    1.9898u
+  power      0.         4.0625f    1.1509p    4.0615f    1.1508p    3.9594f
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:rsnso2   8:rsnso1   8:rsnso2  
+  r value    1.0000m    1.0000m    1.0000m
+  v drop    33.7571n    2.0156n   33.9255n
+  current   33.7571u    2.0156u   33.9255u
+  power      1.1395p    4.0625f    1.1509p
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.3528    -3.3528 
+  current  -16.7638u    3.3528u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt         xp.xota    xp.xota   
+ element  1:mpass    2:mpass    3:mpass    4:mpass    5:mnr1     5:mnr2    
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -1.0168m   -1.0000m  -16.7772u   -1.0168m   10.0000u    9.8800u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       22.4585f   22.4581f   22.4217f   22.4585f  -12.6465f  -10.8588f
+  vgs     -626.6817m -625.6091m -513.7337m -626.6817m  927.5804m  927.5804m
+  vds       -1.6473    -1.6472    -1.6446    -1.6473   927.5804m  796.4577m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m  497.6179m  497.6179m
+  vdsat   -129.5974m -128.5247m  -16.6493m -129.5974m  429.9625m  429.9625m
+  vod     -129.5974m -128.5247m  -16.6493m -129.5974m  429.9625m  429.9625m
+  beta     121.0759m  121.0757m  121.0479m  121.0759m  108.1854u  106.8873u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        15.6911m   15.5612m    2.0154m   15.6911m   46.5157u   45.9575u
+  gds       87.2964u   85.8573u    1.4408u   87.2964u  915.1155n  915.1155n
+  gmb        5.2734m    5.2298m  677.3160u    5.2734m   15.6328u   15.4452u
+  cdtot      5.4661p    5.4661p    5.4676p    5.4661p    4.6296f    4.7219f
+  cgtot     10.9861p   10.9885p   11.9872p   10.9861p    5.1238f    5.1230f
+  cstot     13.7994p   13.7994p   13.7994p   13.7994p    8.6717f    8.6717f
+  cbtot      8.9291p    8.9315p    9.9318p    8.9291p    8.2803f    8.3735f
+  cgs        8.5400p    8.5400p    8.5400p    8.5400p    4.0667f    4.0667f
+  cgd        2.1212p    2.1212p    2.1212p    2.1212p    1.0057f    1.0049f
+
+
+
+ subckt   xp.xota    xp.xota    xp.xota    xp.xota    xp.xota    xp.xota   
+ element  5:mpi1     5:mni1     5:mpi2     5:mni2     5:mpo1     5:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.0155u    3.0155u   -6.8645u    6.8645u   -2.0155u    2.0156u
+  ibs        0.       -10.8588f    0.       -10.8588f    0.         0.     
+  ibd        9.0811f  -59.0881f   10.2396f  -57.9297f   58.0563f  -10.1130f
+  vgs     -666.0726m  853.5423m -751.0394m  879.9122m -666.0726m  741.7540m
+  vds     -666.0726m    3.5375  -751.0394m    3.4525    -4.2582   741.7540m
+  vbs        0.      -796.4577m    0.      -796.4577m    0.         0.     
+  vth     -497.0844m  719.3788m -497.0844m  719.3788m -497.0844m  497.6179m
+  vdsat   -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  vod     -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  beta     211.1929u  335.0597u  212.8752u  532.7308u  141.1597u   67.6333u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        35.6891u   44.9528u   54.0607u   85.5211u   23.8543u   16.5117u
+  gds      282.7205n  222.7529n  638.4961n  510.2761n  141.3603n   65.5641n
+  gmb       11.9943u   10.6839u   18.1685u   20.3258u    8.0169u    5.5492u
+  cdtot     13.6574f    6.3139f   13.4505f    9.1076f    5.5877f    7.0633f
+  cgtot     20.7729f   13.0074f   20.6230f   20.7429f   10.4305f   22.9531f
+  cstot     28.3828f   15.7760f   28.3828f   23.7682f   15.2425f   26.6070f
+  cbtot     22.2470f    9.6554f   21.8860f   12.9159f   10.8895f   11.7686f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0163f    2.5542f    4.0184f    4.0847f    2.0522f    2.0273f
+
+
+
+ subckt   xp.xota    xp.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  5:mpo2     5:mno2     6:mnr1     6:mnr2     6:mpi1     6:mni1    
+ model    0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id       -33.9255u   33.9255u   10.0000u    9.8800u   -3.0151u    3.0151u
+  ibs        0.         0.         0.         0.         0.       -10.8589f
+  ibd        8.5441f  -59.6251f  -12.6465f  -10.8589f    9.0810f  -59.0882f
+  vgs     -751.0394m  741.7540m  927.5804m  927.5804m -666.0622m  853.5356m
+  vds     -626.6817m    4.3733   927.5804m  796.4644m -666.0622m    3.5375 
+  vbs        0.         0.         0.         0.         0.      -796.4644m
+  vth     -497.0844m  497.6179m  497.6179m  497.6179m -497.0844m  719.3804m
+  vdsat   -253.9550m  244.1361m  429.9625m  429.9625m -168.9778m  134.1552m
+  vod     -253.9550m  244.1361m  429.9625m  429.9625m -168.9778m  134.1552m
+  beta       1.0521m    1.1384m  108.1854u  106.8873u  211.1927u  335.0598u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm       267.1771u  277.9226u   46.5157u   45.9575u   35.6869u   44.9500u
+  gds        3.1925u    2.3603u  915.1155n  915.1155n  282.6859n  222.7253n
+  gmb       89.7920u   93.4033u   15.6328u   15.4453u   11.9935u   10.6832u
+  cdtot     61.6825f   16.4748f    4.6296f    4.7219f   13.6575f    6.3139f
+  cgtot    103.1000f   41.4489f    5.1238f    5.1230f   20.7729f   13.0075f
+  cstot    133.5054f   48.3520f    8.6717f    8.6717f   28.3828f   15.7760f
+  cbtot     95.4668f   24.7796f    8.2803f    8.3735f   22.2470f    9.6554f
+  cgs       81.3336f   32.5335f    4.0667f    4.0667f   16.2667f   10.1667f
+  cgd       20.0769f    8.2146f    1.0057f    1.0049f    4.0163f    2.5542f
+
+
+
+ subckt   xl.xota    xl.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  6:mpi2     6:mni2     6:mpo1     6:mno1     6:mpo2     6:mno2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -6.8649u    6.8649u   -2.0153u    2.0153u  -33.9239u   33.9239u
+  ibs        0.       -10.8589f    0.         0.         0.         0.     
+  ibd       10.2397f  -57.9296f   58.0565f  -10.1128f    8.5295f  -59.6398f
+  vgs     -751.0463m  879.9183m -666.0622m  741.7393m -751.0463m  741.7393m
+  vds     -751.0463m    3.4525    -4.2583   741.7393m -625.6091m    4.3744 
+  vbs        0.      -796.4644m    0.         0.         0.         0.     
+  vth     -497.0844m  719.3804m -497.0844m  497.6179m -497.0844m  497.6179m
+  vdsat   -253.9619m  160.5379m -168.9778m  244.1214m -253.9619m  244.1214m
+  vod     -253.9619m  160.5379m -168.9778m  244.1214m -253.9619m  244.1214m
+  beta     212.8754u  532.7302u  141.1599u   67.6333u    1.0520m    1.1385m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        54.0622u   85.5234u   23.8529u   16.5107u  267.1574u  277.9265u
+  gds      638.5310n  510.3048n  141.3429n   65.5562n    3.1927u    2.3600u
+  gmb       18.1691u   20.3263u    8.0164u    5.5489u   89.7853u   93.4046u
+  cdtot     13.4505f    9.1076f    5.5877f    7.0633f   61.6950f   16.4742f
+  cgtot     20.6230f   20.7429f   10.4305f   22.9531f  103.0998f   41.4490f
+  cstot     28.3828f   23.7682f   15.2425f   26.6070f  133.5054f   48.3520f
+  cbtot     21.8860f   12.9159f   10.8895f   11.7687f   95.4794f   24.7791f
+  cgs       16.2667f   16.2667f    8.1334f   20.4001f   81.3336f   32.5335f
+  cgd        4.0184f    4.0847f    2.0522f    2.0273f   20.0767f    8.2146f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xq.xota    xq.xota   
+ element  7:mnr1     7:mnr2     7:mpi1     7:mni1     7:mpi2     7:mni2    
+ model    0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        10.0000u    9.8807u   -2.9764u    2.9764u   -6.9043u    6.9043u
+  ibs        0.         0.         0.       -10.8684f    0.       -10.8684f
+  ibd      -12.6465f  -10.8684f    9.0662f  -59.1030f   10.2495f  -57.9198f
+  vgs      927.5804m  927.5804m -664.9809m  852.8350m -751.7657m  880.5534m
+  vds      927.5804m  797.1650m -664.9809m    3.5379  -751.7657m    3.4511 
+  vbs        0.         0.         0.      -797.1650m    0.      -797.1650m
+  vth      497.6179m  497.6179m -497.0844m  719.5469m -497.0844m  719.5469m
+  vdsat    429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  vod      429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  beta     108.1854u  106.8943u  211.1712u  335.0692u  212.8896u  532.6740u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        46.5157u   45.9605u   35.4549u   44.6607u   54.2190u   85.7640u
+  gds      915.1155n  915.1155n  279.0797n  219.8556n  642.1534n  513.2883n
+  gmb       15.6328u   15.4463u   11.9156u   10.6122u   18.2217u   20.3790u
+  cdtot      4.6296f    4.7214f   13.6602f    6.3136f   13.4488f    9.1079f
+  cgtot      5.1238f    5.1230f   20.7757f   13.0090f   20.6222f   20.7417f
+  cstot      8.6717f    8.6717f   28.3828f   15.7752f   28.3828f   23.7671f
+  cbtot      8.2803f    8.3729f   22.2526f    9.6559f   21.8834f   12.9139f
+  cgs        4.0667f    4.0667f   16.2667f   10.1667f   16.2667f   16.2667f
+  cgd        1.0057f    1.0049f    4.0163f    2.5542f    4.0184f    4.0847f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xt.xota    xt.xota   
+ element  7:mpo1     7:mno1     7:mpo2     7:mno2     8:mnr1     8:mnr2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -1.9898u    1.9898u  -33.7571u   33.7571u   10.0000u    9.8800u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       58.0775f  -10.0917f    7.0042f  -61.1651f  -12.6465f  -10.8588f
+  vgs     -664.9809m  740.1964m -751.7657m  740.1964m  927.5804m  927.5804m
+  vds       -4.2598   740.1964m -513.7337m    4.4863   927.5804m  796.4577m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m  497.6179m -497.0844m  497.6179m  497.6179m  497.6179m
+  vdsat   -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  vod     -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  beta     141.1751u   67.6299u    1.0409m    1.1473m  108.1854u  106.8873u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        23.7028u   16.4056u  265.0933u  278.3193u   46.5157u   45.9575u
+  gds      139.5398n   64.7302n    3.2108u    2.3303u  915.1155n  915.1155n
+  gmb        7.9660u    5.5135u   89.0916u   93.5366u   15.6328u   15.4452u
+  cdtot      5.5873f    7.0649f   63.0684f   16.4161f    4.6296f    4.7219f
+  cgtot     10.4319f   22.9561f  103.0816f   41.4586f    5.1238f    5.1230f
+  cstot     15.2425f   26.6070f  133.5054f   48.3520f    8.6717f    8.6717f
+  cbtot     10.8905f   11.7734f   96.8621f   24.7196f    8.2803f    8.3735f
+  cgs        8.1334f   20.4001f   81.3336f   32.5335f    4.0667f    4.0667f
+  cgd        2.0523f    2.0272f   20.0630f    8.2201f    1.0057f    1.0049f
+
+
+
+ subckt   xt.xota    xt.xota    xt.xota    xt.xota    xt.xota    xt.xota   
+ element  8:mpi1     8:mni1     8:mpi2     8:mni2     8:mpo1     8:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.0155u    3.0155u   -6.8645u    6.8645u   -2.0155u    2.0156u
+  ibs        0.       -10.8588f    0.       -10.8588f    0.         0.     
+  ibd        9.0811f  -59.0881f   10.2396f  -57.9297f   58.0563f  -10.1130f
+  vgs     -666.0726m  853.5423m -751.0394m  879.9122m -666.0726m  741.7540m
+  vds     -666.0726m    3.5375  -751.0394m    3.4525    -4.2582   741.7540m
+  vbs        0.      -796.4577m    0.      -796.4577m    0.         0.     
+  vth     -497.0844m  719.3788m -497.0844m  719.3788m -497.0844m  497.6179m
+  vdsat   -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  vod     -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  beta     211.1929u  335.0597u  212.8752u  532.7308u  141.1597u   67.6333u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        35.6891u   44.9528u   54.0607u   85.5211u   23.8543u   16.5117u
+  gds      282.7205n  222.7529n  638.4961n  510.2761n  141.3603n   65.5641n
+  gmb       11.9943u   10.6839u   18.1685u   20.3258u    8.0169u    5.5492u
+  cdtot     13.6574f    6.3139f   13.4505f    9.1076f    5.5877f    7.0633f
+  cgtot     20.7729f   13.0074f   20.6230f   20.7429f   10.4305f   22.9531f
+  cstot     28.3828f   15.7760f   28.3828f   23.7682f   15.2425f   26.6070f
+  cbtot     22.2470f    9.6554f   21.8860f   12.9159f   10.8895f   11.7686f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0163f    2.5542f    4.0184f    4.0847f    2.0522f    2.0273f
+
+
+
+ subckt   xt.xota    xt.xota   
+ element  8:mpo2     8:mno2    
+ model    0:pmos114. 0:nmos114.
+ region     Saturati   Saturati
+  id       -33.9255u   33.9255u
+  ibs        0.         0.     
+  ibd        8.5441f  -59.6251f
+  vgs     -751.0394m  741.7540m
+  vds     -626.6817m    4.3733 
+  vbs        0.         0.     
+  vth     -497.0844m  497.6179m
+  vdsat   -253.9550m  244.1361m
+  vod     -253.9550m  244.1361m
+  beta       1.0521m    1.1384m
+  gam eff  600.0000m  600.0000m
+  gm       267.1771u  277.9226u
+  gds        3.1925u    2.3603u
+  gmb       89.7920u   93.4033u
+  cdtot     61.6825f   16.4748f
+  cgtot    103.1000f   41.4489f
+  cstot    133.5054f   48.3520f
+  cbtot     95.4668f   24.7796f
+  cgs       81.3336f   32.5335f
+  cgd       20.0769f    8.2146f
+
+
+
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+
+   *** parameter il_ac =    1.000E-03 ***
+
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.6764  0:fb_p    =   1.6764  0:fb_q    =   1.6777 
+ +0:fb_t    =   1.6764  0:inj     =   0.      0:lp_l    =   3.3528 
+ +0:sense_l =   3.3528  0:t_l     =  -3.3528  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.3528  0:vout_p  =   3.3527  0:vout_q  =   3.3554 
+ +0:vout_t  =   3.3527  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.3733 
+ +1:gate    =   4.3733  2:cz      =   4.3744  2:gate    =   4.3744 
+ +3:cz      =   4.4863  3:gate    =   4.4863  4:cz      =   4.3733 
+ +4:gate    =   4.3733  5:vdni    = 796.4577m 5:vdno2   =   4.3733 
+ +5:vdpo1   = 741.7540m 5:vgn     = 927.5804m 5:vgno1   = 741.7540m
+ +5:vgpi1   =   4.3339  5:vgpi2   =   4.2490  6:vdni    = 796.4644m
+ +6:vdno2   =   4.3744  6:vdpo1   = 741.7393m 6:vgn     = 927.5804m
+ +6:vgno1   = 741.7393m 6:vgpi1   =   4.3339  6:vgpi2   =   4.2490 
+ +7:vdni    = 797.1650m 7:vdno2   =   4.4863  7:vdpo1   = 740.1964m
+ +7:vgn     = 927.5804m 7:vgno1   = 740.1964m 7:vgpi1   =   4.3350 
+ +7:vgpi2   =   4.2482  8:vdni    = 796.4577m 8:vdno2   =   4.3733 
+ +8:vdpo1   = 741.7540m 8:vgn     = 927.5804m 8:vgno1   = 741.7540m
+ +8:vgpi1   =   4.3339  8:vgpi2   =   4.2490 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current   -1.0558m   -1.0726m  -72.4048u   -1.0726m  -16.7638u    0.     
+  power      5.2791m    5.3629m  362.0241u    5.3629m    0.         0.     
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current    0.         0.         0.     
+  power      0.         0.         0.     
+
+     total voltage source power dissipation=   16.3670m       watts
+
+
+
+ **** current sources
+
+ subckt                                               xp.xota    xl.xota   
+ element  0:il_p     0:il_l     0:il_q     0:il_t     5:il2      6:il2     
+  volts      3.3527     3.3528     3.3554     3.3527     4.0724     4.0724 
+  current    1.0000m    1.0000m    0.         1.0000m   10.0000u   10.0000u
+  power     -3.3527m   -3.3528m    0.        -3.3527m  -40.7242u  -40.7242u
+
+ subckt   xq.xota    xt.xota   
+ element  7:il2      8:il2     
+  volts      4.0724     4.0724 
+  current   10.0000u   10.0000u
+  power    -40.7242u  -40.7242u
+
+
+     total current source power dissipation= -10.2211m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.6764     1.6764     0.         1.6764     1.6764     1.6777 
+  current   16.7637u   16.7637u    0.        16.7638u   16.7638u   16.7772u
+  power     28.1022u   28.1022u    0.        28.1026u   28.1026u   28.1474u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.6777     1.6764     1.6764     0.         0.         0.     
+  current   16.7772u   16.7637u   16.7637u    0.         0.         0.     
+  power     28.1474u   28.1022u   28.1022u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:rsnso1   5:rsnso2   6:rsnso1   6:rsnso2   7:rsnso1  
+  r value  732.8000     1.0000m    1.0000m    1.0000m    1.0000m    1.0000m
+  v drop     0.         2.0156n   33.9255n    2.0153n   33.9239n    1.9898n
+  current    0.         2.0156u   33.9255u    2.0153u   33.9239u    1.9898u
+  power      0.         4.0625f    1.1509p    4.0615f    1.1508p    3.9594f
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:rsnso2   8:rsnso1   8:rsnso2  
+  r value    1.0000m    1.0000m    1.0000m
+  v drop    33.7571n    2.0156n   33.9255n
+  current   33.7571u    2.0156u   33.9255u
+  power      1.1395p    4.0625f    1.1509p
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.3528    -3.3528 
+  current  -16.7638u    3.3528u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt         xp.xota    xp.xota   
+ element  1:mpass    2:mpass    3:mpass    4:mpass    5:mnr1     5:mnr2    
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -1.0168m   -1.0000m  -16.7772u   -1.0168m   10.0000u    9.8800u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       22.4585f   22.4581f   22.4217f   22.4585f  -12.6465f  -10.8588f
+  vgs     -626.6817m -625.6091m -513.7337m -626.6817m  927.5804m  927.5804m
+  vds       -1.6473    -1.6472    -1.6446    -1.6473   927.5804m  796.4577m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m  497.6179m  497.6179m
+  vdsat   -129.5974m -128.5247m  -16.6493m -129.5974m  429.9625m  429.9625m
+  vod     -129.5974m -128.5247m  -16.6493m -129.5974m  429.9625m  429.9625m
+  beta     121.0759m  121.0757m  121.0479m  121.0759m  108.1854u  106.8873u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        15.6911m   15.5612m    2.0154m   15.6911m   46.5157u   45.9575u
+  gds       87.2964u   85.8573u    1.4408u   87.2964u  915.1155n  915.1155n
+  gmb        5.2734m    5.2298m  677.3160u    5.2734m   15.6328u   15.4452u
+  cdtot      5.4661p    5.4661p    5.4676p    5.4661p    4.6296f    4.7219f
+  cgtot     10.9861p   10.9885p   11.9872p   10.9861p    5.1238f    5.1230f
+  cstot     13.7994p   13.7994p   13.7994p   13.7994p    8.6717f    8.6717f
+  cbtot      8.9291p    8.9315p    9.9318p    8.9291p    8.2803f    8.3735f
+  cgs        8.5400p    8.5400p    8.5400p    8.5400p    4.0667f    4.0667f
+  cgd        2.1212p    2.1212p    2.1212p    2.1212p    1.0057f    1.0049f
+
+
+
+ subckt   xp.xota    xp.xota    xp.xota    xp.xota    xp.xota    xp.xota   
+ element  5:mpi1     5:mni1     5:mpi2     5:mni2     5:mpo1     5:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.0155u    3.0155u   -6.8645u    6.8645u   -2.0155u    2.0156u
+  ibs        0.       -10.8588f    0.       -10.8588f    0.         0.     
+  ibd        9.0811f  -59.0881f   10.2396f  -57.9297f   58.0563f  -10.1130f
+  vgs     -666.0726m  853.5423m -751.0394m  879.9122m -666.0726m  741.7540m
+  vds     -666.0726m    3.5375  -751.0394m    3.4525    -4.2582   741.7540m
+  vbs        0.      -796.4577m    0.      -796.4577m    0.         0.     
+  vth     -497.0844m  719.3788m -497.0844m  719.3788m -497.0844m  497.6179m
+  vdsat   -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  vod     -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  beta     211.1929u  335.0597u  212.8752u  532.7308u  141.1597u   67.6333u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        35.6891u   44.9528u   54.0607u   85.5211u   23.8543u   16.5117u
+  gds      282.7205n  222.7529n  638.4961n  510.2761n  141.3603n   65.5641n
+  gmb       11.9943u   10.6839u   18.1685u   20.3258u    8.0169u    5.5492u
+  cdtot     13.6574f    6.3139f   13.4505f    9.1076f    5.5877f    7.0633f
+  cgtot     20.7729f   13.0074f   20.6230f   20.7429f   10.4305f   22.9531f
+  cstot     28.3828f   15.7760f   28.3828f   23.7682f   15.2425f   26.6070f
+  cbtot     22.2470f    9.6554f   21.8860f   12.9159f   10.8895f   11.7686f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0163f    2.5542f    4.0184f    4.0847f    2.0522f    2.0273f
+
+
+
+ subckt   xp.xota    xp.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  5:mpo2     5:mno2     6:mnr1     6:mnr2     6:mpi1     6:mni1    
+ model    0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id       -33.9255u   33.9255u   10.0000u    9.8800u   -3.0151u    3.0151u
+  ibs        0.         0.         0.         0.         0.       -10.8589f
+  ibd        8.5441f  -59.6251f  -12.6465f  -10.8589f    9.0810f  -59.0882f
+  vgs     -751.0394m  741.7540m  927.5804m  927.5804m -666.0622m  853.5356m
+  vds     -626.6817m    4.3733   927.5804m  796.4644m -666.0622m    3.5375 
+  vbs        0.         0.         0.         0.         0.      -796.4644m
+  vth     -497.0844m  497.6179m  497.6179m  497.6179m -497.0844m  719.3804m
+  vdsat   -253.9550m  244.1361m  429.9625m  429.9625m -168.9778m  134.1552m
+  vod     -253.9550m  244.1361m  429.9625m  429.9625m -168.9778m  134.1552m
+  beta       1.0521m    1.1384m  108.1854u  106.8873u  211.1927u  335.0598u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm       267.1771u  277.9226u   46.5157u   45.9575u   35.6869u   44.9500u
+  gds        3.1925u    2.3603u  915.1155n  915.1155n  282.6859n  222.7253n
+  gmb       89.7920u   93.4033u   15.6328u   15.4453u   11.9935u   10.6832u
+  cdtot     61.6825f   16.4748f    4.6296f    4.7219f   13.6575f    6.3139f
+  cgtot    103.1000f   41.4489f    5.1238f    5.1230f   20.7729f   13.0075f
+  cstot    133.5054f   48.3520f    8.6717f    8.6717f   28.3828f   15.7760f
+  cbtot     95.4668f   24.7796f    8.2803f    8.3735f   22.2470f    9.6554f
+  cgs       81.3336f   32.5335f    4.0667f    4.0667f   16.2667f   10.1667f
+  cgd       20.0769f    8.2146f    1.0057f    1.0049f    4.0163f    2.5542f
+
+
+
+ subckt   xl.xota    xl.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  6:mpi2     6:mni2     6:mpo1     6:mno1     6:mpo2     6:mno2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -6.8649u    6.8649u   -2.0153u    2.0153u  -33.9239u   33.9239u
+  ibs        0.       -10.8589f    0.         0.         0.         0.     
+  ibd       10.2397f  -57.9296f   58.0565f  -10.1128f    8.5295f  -59.6398f
+  vgs     -751.0463m  879.9183m -666.0622m  741.7393m -751.0463m  741.7393m
+  vds     -751.0463m    3.4525    -4.2583   741.7393m -625.6091m    4.3744 
+  vbs        0.      -796.4644m    0.         0.         0.         0.     
+  vth     -497.0844m  719.3804m -497.0844m  497.6179m -497.0844m  497.6179m
+  vdsat   -253.9619m  160.5379m -168.9778m  244.1214m -253.9619m  244.1214m
+  vod     -253.9619m  160.5379m -168.9778m  244.1214m -253.9619m  244.1214m
+  beta     212.8754u  532.7302u  141.1599u   67.6333u    1.0520m    1.1385m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        54.0622u   85.5234u   23.8529u   16.5107u  267.1574u  277.9265u
+  gds      638.5310n  510.3048n  141.3429n   65.5562n    3.1927u    2.3600u
+  gmb       18.1691u   20.3263u    8.0164u    5.5489u   89.7853u   93.4046u
+  cdtot     13.4505f    9.1076f    5.5877f    7.0633f   61.6950f   16.4742f
+  cgtot     20.6230f   20.7429f   10.4305f   22.9531f  103.0998f   41.4490f
+  cstot     28.3828f   23.7682f   15.2425f   26.6070f  133.5054f   48.3520f
+  cbtot     21.8860f   12.9159f   10.8895f   11.7687f   95.4794f   24.7791f
+  cgs       16.2667f   16.2667f    8.1334f   20.4001f   81.3336f   32.5335f
+  cgd        4.0184f    4.0847f    2.0522f    2.0273f   20.0767f    8.2146f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xq.xota    xq.xota   
+ element  7:mnr1     7:mnr2     7:mpi1     7:mni1     7:mpi2     7:mni2    
+ model    0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        10.0000u    9.8807u   -2.9764u    2.9764u   -6.9043u    6.9043u
+  ibs        0.         0.         0.       -10.8684f    0.       -10.8684f
+  ibd      -12.6465f  -10.8684f    9.0662f  -59.1030f   10.2495f  -57.9198f
+  vgs      927.5804m  927.5804m -664.9809m  852.8350m -751.7657m  880.5534m
+  vds      927.5804m  797.1650m -664.9809m    3.5379  -751.7657m    3.4511 
+  vbs        0.         0.         0.      -797.1650m    0.      -797.1650m
+  vth      497.6179m  497.6179m -497.0844m  719.5469m -497.0844m  719.5469m
+  vdsat    429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  vod      429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  beta     108.1854u  106.8943u  211.1712u  335.0692u  212.8896u  532.6740u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        46.5157u   45.9605u   35.4549u   44.6607u   54.2190u   85.7640u
+  gds      915.1155n  915.1155n  279.0797n  219.8556n  642.1534n  513.2883n
+  gmb       15.6328u   15.4463u   11.9156u   10.6122u   18.2217u   20.3790u
+  cdtot      4.6296f    4.7214f   13.6602f    6.3136f   13.4488f    9.1079f
+  cgtot      5.1238f    5.1230f   20.7757f   13.0090f   20.6222f   20.7417f
+  cstot      8.6717f    8.6717f   28.3828f   15.7752f   28.3828f   23.7671f
+  cbtot      8.2803f    8.3729f   22.2526f    9.6559f   21.8834f   12.9139f
+  cgs        4.0667f    4.0667f   16.2667f   10.1667f   16.2667f   16.2667f
+  cgd        1.0057f    1.0049f    4.0163f    2.5542f    4.0184f    4.0847f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xt.xota    xt.xota   
+ element  7:mpo1     7:mno1     7:mpo2     7:mno2     8:mnr1     8:mnr2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -1.9898u    1.9898u  -33.7571u   33.7571u   10.0000u    9.8800u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       58.0775f  -10.0917f    7.0042f  -61.1651f  -12.6465f  -10.8588f
+  vgs     -664.9809m  740.1964m -751.7657m  740.1964m  927.5804m  927.5804m
+  vds       -4.2598   740.1964m -513.7337m    4.4863   927.5804m  796.4577m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m  497.6179m -497.0844m  497.6179m  497.6179m  497.6179m
+  vdsat   -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  vod     -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  beta     141.1751u   67.6299u    1.0409m    1.1473m  108.1854u  106.8873u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        23.7028u   16.4056u  265.0933u  278.3193u   46.5157u   45.9575u
+  gds      139.5398n   64.7302n    3.2108u    2.3303u  915.1155n  915.1155n
+  gmb        7.9660u    5.5135u   89.0916u   93.5366u   15.6328u   15.4452u
+  cdtot      5.5873f    7.0649f   63.0684f   16.4161f    4.6296f    4.7219f
+  cgtot     10.4319f   22.9561f  103.0816f   41.4586f    5.1238f    5.1230f
+  cstot     15.2425f   26.6070f  133.5054f   48.3520f    8.6717f    8.6717f
+  cbtot     10.8905f   11.7734f   96.8621f   24.7196f    8.2803f    8.3735f
+  cgs        8.1334f   20.4001f   81.3336f   32.5335f    4.0667f    4.0667f
+  cgd        2.0523f    2.0272f   20.0630f    8.2201f    1.0057f    1.0049f
+
+
+
+ subckt   xt.xota    xt.xota    xt.xota    xt.xota    xt.xota    xt.xota   
+ element  8:mpi1     8:mni1     8:mpi2     8:mni2     8:mpo1     8:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.0155u    3.0155u   -6.8645u    6.8645u   -2.0155u    2.0156u
+  ibs        0.       -10.8588f    0.       -10.8588f    0.         0.     
+  ibd        9.0811f  -59.0881f   10.2396f  -57.9297f   58.0563f  -10.1130f
+  vgs     -666.0726m  853.5423m -751.0394m  879.9122m -666.0726m  741.7540m
+  vds     -666.0726m    3.5375  -751.0394m    3.4525    -4.2582   741.7540m
+  vbs        0.      -796.4577m    0.      -796.4577m    0.         0.     
+  vth     -497.0844m  719.3788m -497.0844m  719.3788m -497.0844m  497.6179m
+  vdsat   -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  vod     -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  beta     211.1929u  335.0597u  212.8752u  532.7308u  141.1597u   67.6333u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        35.6891u   44.9528u   54.0607u   85.5211u   23.8543u   16.5117u
+  gds      282.7205n  222.7529n  638.4961n  510.2761n  141.3603n   65.5641n
+  gmb       11.9943u   10.6839u   18.1685u   20.3258u    8.0169u    5.5492u
+  cdtot     13.6574f    6.3139f   13.4505f    9.1076f    5.5877f    7.0633f
+  cgtot     20.7729f   13.0074f   20.6230f   20.7429f   10.4305f   22.9531f
+  cstot     28.3828f   15.7760f   28.3828f   23.7682f   15.2425f   26.6070f
+  cbtot     22.2470f    9.6554f   21.8860f   12.9159f   10.8895f   11.7686f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0163f    2.5542f    4.0184f    4.0847f    2.0522f    2.0273f
+
+
+
+ subckt   xt.xota    xt.xota   
+ element  8:mpo2     8:mno2    
+ model    0:pmos114. 0:nmos114.
+ region     Saturati   Saturati
+  id       -33.9255u   33.9255u
+  ibs        0.         0.     
+  ibd        8.5441f  -59.6251f
+  vgs     -751.0394m  741.7540m
+  vds     -626.6817m    4.3733 
+  vbs        0.         0.     
+  vth     -497.0844m  497.6179m
+  vdsat   -253.9550m  244.1361m
+  vod     -253.9550m  244.1361m
+  beta       1.0521m    1.1384m
+  gam eff  600.0000m  600.0000m
+  gm       267.1771u  277.9226u
+  gds        3.1925u    2.3603u
+  gmb       89.7920u   93.4033u
+  cdtot     61.6825f   16.4748f
+  cgtot    103.1000f   41.4489f
+  cstot    133.5054f   48.3520f
+  cbtot     95.4668f   24.7796f
+  cgs       81.3336f   32.5335f
+  cgd       20.0769f    8.2146f
+
+
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ g_1k= -34.7059 
+ g_1meg=  -9.8619 
+ psrr_1k=  34.7059 
+ psrr_1meg=   9.8619 
+ t0_db=  77.5973 
+ f_ugf=   3.0344x
+ ph_ugf= -92.6212 
+ pm=  87.3788 
+ gate_db=  32.4321 
+ fb_db=  -6.0206 
+ aota_db=  38.4527 
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+
+   *** parameter il_ac =    1.000E-02 ***
+
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.6731  0:fb_p    =   1.6731  0:fb_q    =   1.6777 
+ +0:fb_t    =   1.6764  0:inj     =   0.      0:lp_l    =   3.3461 
+ +0:sense_l =   3.3461  0:t_l     =  -3.3461  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.3461  0:vout_p  =   3.3461  0:vout_q  =   3.3554 
+ +0:vout_t  =   3.3527  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.0963 
+ +1:gate    =   4.0963  2:cz      =   4.0966  2:gate    =   4.0966 
+ +3:cz      =   4.4863  3:gate    =   4.4863  4:cz      =   4.3733 
+ +4:gate    =   4.3733  5:vdni    = 794.7286m 5:vdno2   =   4.0963 
+ +5:vdpo1   = 745.5603m 5:vgn     = 927.5804m 5:vgno1   = 745.5603m
+ +5:vgpi1   =   4.3313  5:vgpi2   =   4.2508  6:vdni    = 794.7307m
+ +6:vdno2   =   4.0966  6:vdpo1   = 745.5556m 6:vgn     = 927.5804m
+ +6:vgno1   = 745.5556m 6:vgpi1   =   4.3313  6:vgpi2   =   4.2508 
+ +7:vdni    = 797.1650m 7:vdno2   =   4.4863  7:vdpo1   = 740.1964m
+ +7:vgn     = 927.5804m 7:vgno1   = 740.1964m 7:vgpi1   =   4.3350 
+ +7:vgpi2   =   4.2482  8:vdni    = 796.4577m 8:vdno2   =   4.3733 
+ +8:vdpo1   = 741.7540m 8:vgn     = 927.5804m 8:vgno1   = 741.7540m
+ +8:vgpi1   =   4.3339  8:vgpi2   =   4.2490 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current  -10.0563m  -10.0730m  -72.4048u   -1.0726m  -16.7306u    0.     
+  power     50.2814m   50.3650m  362.0241u    5.3629m    0.         0.     
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current    0.         0.         0.     
+  power      0.         0.         0.     
+
+     total voltage source power dissipation=  106.3713m       watts
+
+
+
+ **** current sources
+
+ subckt                                               xp.xota    xl.xota   
+ element  0:il_p     0:il_l     0:il_q     0:il_t     5:il2      6:il2     
+  volts      3.3461     3.3461     3.3554     3.3527     4.0724     4.0724 
+  current   10.0000m   10.0000m    0.         1.0000m   10.0000u   10.0000u
+  power    -33.4611m  -33.4612m    0.        -3.3527m  -40.7242u  -40.7242u
+
+ subckt   xq.xota    xt.xota   
+ element  7:il2      8:il2     
+  volts      4.0724     4.0724 
+  current   10.0000u   10.0000u
+  power    -40.7242u  -40.7242u
+
+
+     total current source power dissipation= -70.4379m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.6731     1.6731     0.         1.6731     1.6731     1.6777 
+  current   16.7305u   16.7305u    0.        16.7306u   16.7306u   16.7772u
+  power     27.9911u   27.9911u    0.        27.9913u   27.9913u   28.1474u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.6777     1.6764     1.6764     0.         0.         0.     
+  current   16.7772u   16.7637u   16.7637u    0.         0.         0.     
+  power     28.1474u   28.1022u   28.1022u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:rsnso1   5:rsnso2   6:rsnso1   6:rsnso2   7:rsnso1  
+  r value  732.8000     1.0000m    1.0000m    1.0000m    1.0000m    1.0000m
+  v drop     0.         2.0792n   34.3171n    2.0791n   34.3166n    1.9898n
+  current    0.         2.0792u   34.3171u    2.0791u   34.3166u    1.9898u
+  power      0.         4.3229f    1.1777p    4.3225f    1.1776p    3.9594f
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:rsnso2   8:rsnso1   8:rsnso2  
+  r value    1.0000m    1.0000m    1.0000m
+  v drop    33.7571n    2.0156n   33.9255n
+  current   33.7571u    2.0156u   33.9255u
+  power      1.1395p    4.0625f    1.1509p
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.3461    -3.3461 
+  current  -16.7306u    3.3461u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt         xp.xota    xp.xota   
+ element  1:mpass    2:mpass    3:mpass    4:mpass    5:mnr1     5:mnr2    
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id       -10.0167m  -10.0000m  -16.7772u   -1.0168m   10.0000u    9.8784u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       22.5489f   22.5488f   22.4217f   22.4585f  -12.6465f  -10.8352f
+  vgs     -903.7388m -903.3992m -513.7337m -626.6817m  927.5804m  927.5804m
+  vds       -1.6539    -1.6539    -1.6446    -1.6473   927.5804m  794.7286m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m  497.6179m  497.6179m
+  vdsat   -406.6545m -406.3148m  -16.6493m -129.5974m  429.9625m  429.9625m
+  vod     -406.6545m -406.3148m  -16.6493m -129.5974m  429.9625m  429.9625m
+  beta     121.1448m  121.1448m  121.0479m  121.0759m  108.1854u  106.8702u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        49.2641m   49.2229m    2.0154m   15.6911m   46.5157u   45.9502u
+  gds      859.5182u  858.0832u    1.4408u   87.2964u  915.1155n  915.1155n
+  gmb       16.5565m   16.5427m  677.3160u    5.2734m   15.6328u   15.4428u
+  cdtot      5.4624p    5.4624p    5.4676p    5.4661p    4.6296f    4.7232f
+  cgtot     10.7752p   10.7753p   11.9872p   10.9861p    5.1238f    5.1230f
+  cstot     13.7994p   13.7994p   13.7994p   13.7994p    8.6717f    8.6717f
+  cbtot      8.7144p    8.7145p    9.9318p    8.9291p    8.2803f    8.3748f
+  cgs        8.5400p    8.5400p    8.5400p    8.5400p    4.0667f    4.0667f
+  cgd        2.1213p    2.1213p    2.1212p    2.1212p    1.0057f    1.0049f
+
+
+
+ subckt   xp.xota    xp.xota    xp.xota    xp.xota    xp.xota    xp.xota   
+ element  5:mpi1     5:mni1     5:mpi2     5:mni2     5:mpo1     5:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.1123u    3.1123u   -6.7662u    6.7662u   -2.0791u    2.0792u
+  ibs        0.       -10.8352f    0.       -10.8352f    0.         0.     
+  ibd        9.1175f  -59.0517f   10.2150f  -57.9543f   58.0044f  -10.1649f
+  vgs     -668.7407m  855.2714m -749.2350m  878.3262m -668.7407m  745.5603m
+  vds     -668.7407m    3.5365  -749.2350m    3.4560    -4.2544   745.5603m
+  vbs        0.      -794.7286m    0.      -794.7286m    0.         0.     
+  vth     -497.0844m  718.9678m -497.0844m  718.9678m -497.0844m  497.6179m
+  vdsat   -171.6563m  136.3036m -252.1506m  159.3584m -171.6563m  247.9424m
+  vod     -171.6563m  136.3036m -252.1506m  159.3584m -171.6563m  247.9424m
+  beta     211.2457u  335.0365u  212.8395u  532.8707u  141.1220u   67.6417u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        36.2617u   45.6667u   53.6676u   84.9174u   24.2245u   16.7712u
+  gds      291.7188n  229.9161n  629.4550n  502.8341n  145.8594n   67.6244n
+  gmb       12.1867u   10.8595u   18.0364u   20.1933u    8.1413u    5.6364u
+  cdtot     13.6507f    6.3146f   13.4547f    9.1071f    5.5887f    7.0594f
+  cgtot     20.7661f   13.0036f   20.6252f   20.7457f   10.4270f   22.9457f
+  cstot     28.3828f   15.7780f   28.3828f   23.7710f   15.2425f   26.6070f
+  cbtot     22.2333f    9.6543f   21.8925f   12.9207f   10.8871f   11.7571f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0164f    2.5542f    4.0184f    4.0848f    2.0522f    2.0274f
+
+
+
+ subckt   xp.xota    xp.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  5:mpo2     5:mno2     6:mnr1     6:mnr2     6:mpi1     6:mni1    
+ model    0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id       -34.3171u   34.3171u   10.0000u    9.8784u   -3.1122u    3.1121u
+  ibs        0.         0.         0.         0.         0.       -10.8352f
+  ibd       12.3214f  -55.8478f  -12.6465f  -10.8352f    9.1175f  -59.0518f
+  vgs     -749.2350m  745.5603m  927.5804m  927.5804m -668.7375m  855.2693m
+  vds     -903.7388m    4.0963   927.5804m  794.7307m -668.7375m    3.5365 
+  vbs        0.         0.         0.         0.         0.      -794.7307m
+  vth     -497.0844m  497.6179m  497.6179m  497.6179m -497.0844m  718.9683m
+  vdsat   -252.1506m  247.9424m  429.9625m  429.9625m -171.6531m  136.3010m
+  vod     -252.1506m  247.9424m  429.9625m  429.9625m -171.6531m  136.3010m
+  beta       1.0795m    1.1164m  108.1854u  106.8702u  211.2456u  335.0365u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm       272.1950u  276.8148u   46.5157u   45.9502u   36.2610u   45.6658u
+  gds        3.1473u    2.4345u  915.1155n  915.1155n  291.7077n  229.9072n
+  gmb       91.4784u   93.0310u   15.6328u   15.4428u   12.1865u   10.8593u
+  cdtot     58.8288f   16.6271f    4.6296f    4.7232f   13.6507f    6.3146f
+  cgtot    103.1452f   41.4254f    5.1238f    5.1230f   20.7661f   13.0036f
+  cstot    133.5054f   48.3520f    8.6717f    8.6717f   28.3828f   15.7780f
+  cbtot     92.5903f   24.9356f    8.2803f    8.3747f   22.2334f    9.6544f
+  cgs       81.3336f   32.5335f    4.0667f    4.0667f   16.2667f   10.1667f
+  cgd       20.1109f    8.2010f    1.0057f    1.0049f    4.0164f    2.5542f
+
+
+
+ subckt   xl.xota    xl.xota    xl.xota    xl.xota    xl.xota    xl.xota   
+ element  6:mpi2     6:mni2     6:mpo1     6:mno1     6:mpo2     6:mno2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -6.7663u    6.7663u   -2.0791u    2.0791u  -34.3166u   34.3166u
+  ibs        0.       -10.8352f    0.         0.         0.         0.     
+  ibd       10.2150f  -57.9542f   58.0044f  -10.1648f   12.3168f  -55.8524f
+  vgs     -749.2372m  878.3282m -668.7375m  745.5556m -749.2372m  745.5556m
+  vds     -749.2372m    3.4560    -4.2544   745.5556m -903.3992m    4.0966 
+  vbs        0.      -794.7307m    0.         0.         0.         0.     
+  vth     -497.0844m  718.9683m -497.0844m  497.6179m -497.0844m  497.6179m
+  vdsat   -252.1528m  159.3599m -171.6531m  247.9377m -252.1528m  247.9377m
+  vod     -252.1528m  159.3599m -171.6531m  247.9377m -252.1528m  247.9377m
+  beta     212.8396u  532.8705u  141.1221u   67.6417u    1.0795m    1.1165m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        53.6681u   84.9182u   24.2240u   16.7709u  272.1889u  276.8163u
+  gds      629.4662n  502.8433n  145.8539n   67.6219n    3.1473u    2.4344u
+  gmb       18.0366u   20.1934u    8.1411u    5.6363u   91.4763u   93.0315u
+  cdtot     13.4547f    9.1071f    5.5887f    7.0594f   58.8319f   16.6269f
+  cgtot     20.6252f   20.7457f   10.4270f   22.9457f  103.1451f   41.4254f
+  cstot     28.3828f   23.7710f   15.2425f   26.6070f  133.5054f   48.3520f
+  cbtot     21.8925f   12.9207f   10.8871f   11.7571f   92.5935f   24.9354f
+  cgs       16.2667f   16.2667f    8.1334f   20.4001f   81.3336f   32.5335f
+  cgd        4.0184f    4.0848f    2.0522f    2.0274f   20.1108f    8.2010f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xq.xota    xq.xota   
+ element  7:mnr1     7:mnr2     7:mpi1     7:mni1     7:mpi2     7:mni2    
+ model    0:nmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        10.0000u    9.8807u   -2.9764u    2.9764u   -6.9043u    6.9043u
+  ibs        0.         0.         0.       -10.8684f    0.       -10.8684f
+  ibd      -12.6465f  -10.8684f    9.0662f  -59.1030f   10.2495f  -57.9198f
+  vgs      927.5804m  927.5804m -664.9809m  852.8350m -751.7657m  880.5534m
+  vds      927.5804m  797.1650m -664.9809m    3.5379  -751.7657m    3.4511 
+  vbs        0.         0.         0.      -797.1650m    0.      -797.1650m
+  vth      497.6179m  497.6179m -497.0844m  719.5469m -497.0844m  719.5469m
+  vdsat    429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  vod      429.9625m  429.9625m -167.8965m  133.2881m -254.6813m  161.0065m
+  beta     108.1854u  106.8943u  211.1712u  335.0692u  212.8896u  532.6740u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        46.5157u   45.9605u   35.4549u   44.6607u   54.2190u   85.7640u
+  gds      915.1155n  915.1155n  279.0797n  219.8556n  642.1534n  513.2883n
+  gmb       15.6328u   15.4463u   11.9156u   10.6122u   18.2217u   20.3790u
+  cdtot      4.6296f    4.7214f   13.6602f    6.3136f   13.4488f    9.1079f
+  cgtot      5.1238f    5.1230f   20.7757f   13.0090f   20.6222f   20.7417f
+  cstot      8.6717f    8.6717f   28.3828f   15.7752f   28.3828f   23.7671f
+  cbtot      8.2803f    8.3729f   22.2526f    9.6559f   21.8834f   12.9139f
+  cgs        4.0667f    4.0667f   16.2667f   10.1667f   16.2667f   16.2667f
+  cgd        1.0057f    1.0049f    4.0163f    2.5542f    4.0184f    4.0847f
+
+
+
+ subckt   xq.xota    xq.xota    xq.xota    xq.xota    xt.xota    xt.xota   
+ element  7:mpo1     7:mno1     7:mpo2     7:mno2     8:mnr1     8:mnr2    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:nmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -1.9898u    1.9898u  -33.7571u   33.7571u   10.0000u    9.8800u
+  ibs        0.         0.         0.         0.         0.         0.     
+  ibd       58.0775f  -10.0917f    7.0042f  -61.1651f  -12.6465f  -10.8588f
+  vgs     -664.9809m  740.1964m -751.7657m  740.1964m  927.5804m  927.5804m
+  vds       -4.2598   740.1964m -513.7337m    4.4863   927.5804m  796.4577m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -497.0844m  497.6179m -497.0844m  497.6179m  497.6179m  497.6179m
+  vdsat   -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  vod     -167.8965m  242.5785m -254.6813m  242.5785m  429.9625m  429.9625m
+  beta     141.1751u   67.6299u    1.0409m    1.1473m  108.1854u  106.8873u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        23.7028u   16.4056u  265.0933u  278.3193u   46.5157u   45.9575u
+  gds      139.5398n   64.7302n    3.2108u    2.3303u  915.1155n  915.1155n
+  gmb        7.9660u    5.5135u   89.0916u   93.5366u   15.6328u   15.4452u
+  cdtot      5.5873f    7.0649f   63.0684f   16.4161f    4.6296f    4.7219f
+  cgtot     10.4319f   22.9561f  103.0816f   41.4586f    5.1238f    5.1230f
+  cstot     15.2425f   26.6070f  133.5054f   48.3520f    8.6717f    8.6717f
+  cbtot     10.8905f   11.7734f   96.8621f   24.7196f    8.2803f    8.3735f
+  cgs        8.1334f   20.4001f   81.3336f   32.5335f    4.0667f    4.0667f
+  cgd        2.0523f    2.0272f   20.0630f    8.2201f    1.0057f    1.0049f
+
+
+
+ subckt   xt.xota    xt.xota    xt.xota    xt.xota    xt.xota    xt.xota   
+ element  8:mpi1     8:mni1     8:mpi2     8:mni2     8:mpo1     8:mno1    
+ model    0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114. 0:pmos114. 0:nmos114.
+ region     Saturati   Saturati   Saturati   Saturati   Saturati   Saturati
+  id        -3.0155u    3.0155u   -6.8645u    6.8645u   -2.0155u    2.0156u
+  ibs        0.       -10.8588f    0.       -10.8588f    0.         0.     
+  ibd        9.0811f  -59.0881f   10.2396f  -57.9297f   58.0563f  -10.1130f
+  vgs     -666.0726m  853.5423m -751.0394m  879.9122m -666.0726m  741.7540m
+  vds     -666.0726m    3.5375  -751.0394m    3.4525    -4.2582   741.7540m
+  vbs        0.      -796.4577m    0.      -796.4577m    0.         0.     
+  vth     -497.0844m  719.3788m -497.0844m  719.3788m -497.0844m  497.6179m
+  vdsat   -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  vod     -168.9882m  134.1635m -253.9550m  160.5334m -168.9882m  244.1361m
+  beta     211.1929u  335.0597u  212.8752u  532.7308u  141.1597u   67.6333u
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        35.6891u   44.9528u   54.0607u   85.5211u   23.8543u   16.5117u
+  gds      282.7205n  222.7529n  638.4961n  510.2761n  141.3603n   65.5641n
+  gmb       11.9943u   10.6839u   18.1685u   20.3258u    8.0169u    5.5492u
+  cdtot     13.6574f    6.3139f   13.4505f    9.1076f    5.5877f    7.0633f
+  cgtot     20.7729f   13.0074f   20.6230f   20.7429f   10.4305f   22.9531f
+  cstot     28.3828f   15.7760f   28.3828f   23.7682f   15.2425f   26.6070f
+  cbtot     22.2470f    9.6554f   21.8860f   12.9159f   10.8895f   11.7686f
+  cgs       16.2667f   10.1667f   16.2667f   16.2667f    8.1334f   20.4001f
+  cgd        4.0163f    2.5542f    4.0184f    4.0847f    2.0522f    2.0273f
+
+
+
+ subckt   xt.xota    xt.xota   
+ element  8:mpo2     8:mno2    
+ model    0:pmos114. 0:nmos114.
+ region     Saturati   Saturati
+  id       -33.9255u   33.9255u
+  ibs        0.         0.     
+  ibd        8.5441f  -59.6251f
+  vgs     -751.0394m  741.7540m
+  vds     -626.6817m    4.3733 
+  vbs        0.         0.     
+  vth     -497.0844m  497.6179m
+  vdsat   -253.9550m  244.1361m
+  vod     -253.9550m  244.1361m
+  beta       1.0521m    1.1384m
+  gam eff  600.0000m  600.0000m
+  gm       267.1771u  277.9226u
+  gds        3.1925u    2.3603u
+  gmb       89.7920u   93.4033u
+  cdtot     61.6825f   16.4748f
+  cgtot    103.1000f   41.4489f
+  cstot    133.5054f   48.3520f
+  cbtot     95.4668f   24.7796f
+  cgs       81.3336f   32.5335f
+  cgd       20.0769f    8.2146f
+
+
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ g_1k= -34.2809 
+ g_1meg=  -9.7606 
+ psrr_1k=  34.2809 
+ psrr_1meg=   9.7606 
+ t0_db=  67.5793 
+ f_ugf=   2.9832x
+ ph_ugf= -90.4066 
+ pm=  89.5934 
+ gate_db=  32.4065 
+ fb_db=  -6.0206 
+ aota_db=  38.4271 
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.6764  0:fb_p    =   1.6764  0:fb_q    =   1.6777 
+ +0:fb_t    =   1.6764  0:inj     =   0.      0:lp_l    =   3.3528 
+ +0:sense_l =   3.3528  0:t_l     =  -3.3528  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.3528  0:vout_p  =   3.3527  0:vout_q  =   3.3554 
+ +0:vout_t  =   3.3527  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.3733 
+ +1:gate    =   4.3733  2:cz      =   4.3744  2:gate    =   4.3744 
+ +3:cz      =   4.4863  3:gate    =   4.4863  4:cz      =   4.3733 
+ +4:gate    =   4.3733  5:vdni    = 796.4577m 5:vdno2   =   4.3733 
+ +5:vdpo1   = 741.7540m 5:vgn     = 927.5804m 5:vgno1   = 741.7540m
+ +5:vgpi1   =   4.3339  5:vgpi2   =   4.2490  6:vdni    = 796.4644m
+ +6:vdno2   =   4.3744  6:vdpo1   = 741.7393m 6:vgn     = 927.5804m
+ +6:vgno1   = 741.7393m 6:vgpi1   =   4.3339  6:vgpi2   =   4.2490 
+ +7:vdni    = 797.1650m 7:vdno2   =   4.4863  7:vdpo1   = 740.1964m
+ +7:vgn     = 927.5804m 7:vgno1   = 740.1964m 7:vgpi1   =   4.3350 
+ +7:vgpi2   =   4.2482  8:vdni    = 796.4577m 8:vdno2   =   4.3733 
+ +8:vdpo1   = 741.7540m 8:vgn     = 927.5804m 8:vgno1   = 741.7540m
+ +8:vgpi1   =   4.3339  8:vgpi2   =   4.2490 
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vout_pre=   3.3527   from=   1.5000u     to=   2.0000u
+ vmin=   2.8939     at=   2.0125u
+             from=   2.0000u    to=   5.0000u
+ vmax=   3.8585     at=   5.0282u
+             from=   5.0000u    to=   8.0000u
+ vout_post=   3.3527   from=   7.5000u     to=   8.0000u
+ dv_under= 458.8857m
+ dv_over= 505.7223m
+ dv_tr= 964.6080m
+
+          ***** job concluded
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+  
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: QEMU Virtual CPU version 2.5+
+ cpu MHz	: 2294.608
+  
+ OS:
+ Linux version 4.18.0-553.166.1.el8_10.x86_64 (mockbuild@hou1-build-x86-01.releng.rockylinux.org) (gcc version 8.5.0 20210514 (Red Hat 8.5.0-28) (GCC)) #1 SMP Wed Sep 23 16:00:15 UTC 2026
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    16
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      57 # elements   =      94
+  # resistors   =      22 # capacitors =       9 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       2
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       9
+  # curr_srcs   =       8 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      44 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.02           1          24
+  dc sweep           0.01         101         207
+  ac analysis        0.07        1802        1802
+  transient          0.01       16001         211          84 rev=         6
+  readin             0.01
+  errchk             0.01
+  setup              0.00
+  output             0.00
+
+
+           peak memory used        172.82 megabytes
+           total cpu time            0.12 seconds
+           total elapsed time        1.36 seconds
+           job started at     11:21:42 11/29/2026
+           job ended   at     11:21:44 11/29/2026
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        1.11(s)

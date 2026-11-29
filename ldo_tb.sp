@@ -1,8 +1,7 @@
 * EE114/214A Final Project: LDO regulator testbench
 
-.option post=2 nomod accurate
+.option post=1 nomod accurate
 .temp 27
-.inc '/afs/ir.stanford.edu/class/ee114/hspice/ee114_hspice.sp'
 
 
 **********************************************************************
@@ -10,13 +9,12 @@
 **********************************************************************
 
 * Placeholder values, can delete
-.param g0=1000
-.param wpass=4000u lpass=1u
-.param cc=20p rz=1k
+.param wpass=4200u lpass=1u
+.param cc=10p rz=.7328k
 
 * OTA
 * Replace this placeholder with your transistor-level OTA
-.lib './ota_tb.sp' export
+.inc './ota.sp'
 
 * Top-level LDO
 * Note: The OTA output node must stay named "gate" 
