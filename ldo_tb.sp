@@ -9,8 +9,8 @@
 **********************************************************************
 
 * Placeholder values, can delete
-.param wpass=4200u lpass=1u
-.param cc=10p rz=.7328k
+.param wpass=4800u lpass=1u
+.param cc=5p rz=.7328k
 
 * OTA
 * Replace this placeholder with your transistor-level OTA
