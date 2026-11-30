@@ -1,0 +1,600 @@
+ ****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+  Copyright (C) 2014 Synopsys, Inc. All Rights Reserved.                        
+  Unpublished-rights reserved under US copyright laws.
+  This program is protected by law and is subject to the
+  terms and conditions of the license agreement from Synopsys.
+  Use of this program is your acceptance to be bound by the
+  license agreement. HSPICE is the trademark of Synopsys, Inc.
+  Input File: final_proj.sp                                                     
+  Command line options: final_proj.sp
+ lic:  
+ lic: FLEXlm: v10.9.8 
+ lic: USER:   iaditya              HOSTNAME: caddy06.stanford.edu 
+ lic: HOSTID:                      PID:      2252129 
+ lic: Using FLEXlm license file: 
+ lic: 27000@cadlic0 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 07-dec-2026/2026.03 
+ lic: 1(in_use)/50(total) FLOATING license(s) on SERVER 27000@cadlic0 
+ lic:   
+
+ **warning**  runlvl smaller than 5, reset to 5  when accurate turned on
+** warning ** duplicate temperature    27.0     is defined in .temp. Only the first one will be used.
+  **warning** (././ota.sp:5) Global net name, "gnd", in subckt pin list. The pin will be connected to the local net. Recommend to not use global net names in subckt pin lists.
+
+ **warning**  runlvl smaller than 5, reset to 5  when accurate turned on
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xp.                             ldo                1.00 
+        2 xl.                             ldo                1.00 
+        3 xq.                             ldo                1.00 
+        4 xt.                             ldo                1.00 
+        5 xp.xota.                        ota_ideal          1.00 
+        6 xl.xota.                        ota_ideal          1.00 
+        7 xq.xota.                        ota_ideal          1.00 
+        8 xt.xota.                        ota_ideal          1.00 
+  **warning** (final_proj.sp:34) Capacitance of     1.00     for cbrk is too high. Please verify capacitance value.
+  
+
+ **warning** the following singular supplies were terminated to 1 meg resistor 
+   supply       node1            node2
+  et                      0:t_l              defined in subckt 0                     0:0                defined in subckt 0               
+      
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 5         bypass  = 2         
+  Opening plot unit= 15
+ file=final_proj.pa0
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** dc transfer curves tnom=  25.000 temp=  27.000 ******
+ vout_1m=   3.0892 
+ vout_10m=   3.1207 
+ load_reg=  -3.5021 
+ iin_1m=  -1.0154m
+ iin_10m= -10.0156m
+ iq_1m=  15.3958u
+ iq_10m=  15.5609u
+ iin_0m= -15.3283u
+ iq=  15.3283u
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.5496  0:fb_p    =   1.5496  0:fb_q    =   1.5435 
+ +0:fb_t    =   1.5496  0:inj     =   0.      0:lp_l    =   3.0891 
+ +0:sense_l =   3.0891  0:t_l     =  -3.0891  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.0891  0:vout_p  =   3.0892  0:vout_q  =   3.0763 
+ +0:vout_t  =   3.0892  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.2095 
+ +1:gate    =   4.2095  2:cz      =   4.2117  2:gate    =   4.2117 
+ +3:cz      =   4.4669  3:gate    =   4.4669  4:cz      =   4.2095 
+ +4:gate    =   4.2095 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current   -1.0000m   -1.0154m  -15.3283u   -1.0154m  -15.3952u -100.4366n
+  power      5.0000m    5.0770m   76.6413u    5.0770m    0.       165.7203n
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current -100.3833n -106.5217n -100.3833n
+  power    165.6324n  175.7608n  165.6324n
+
+     total voltage source power dissipation=   15.2313m       watts
+
+
+
+ **** current sources
+
+ subckt                                              
+ element  0:il_p     0:il_l     0:il_q     0:il_t    
+  volts      3.0892     3.0891     3.0763     3.0892 
+  current    1.0000m    1.0000m    0.         1.0000m
+  power     -3.0892m   -3.0891m    0.        -3.0892m
+
+
+     total current source power dissipation=  -9.2675m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.5396     1.5496     0.         1.5395     1.5496     1.5328 
+  current   15.3958u   15.4962u    0.        15.3952u   15.4956u   15.3283u
+  power     23.7030u   24.0131u    0.        23.7012u   24.0115u   23.4956u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.5435     1.5396     1.5496     0.         0.         0.     
+  current   15.4348u   15.3958u   15.4962u    0.         0.         0.     
+  power     23.8233u   23.7030u   24.0131u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:r1       5:r2       6:r1       6:r2       7:r1      
+  r value  732.8000     1.0000x    2.9000x    1.0000x    2.9000x    1.0000x
+  v drop     0.      -100.3833m    4.2095  -100.4366m    4.2117  -106.5217m
+  current    0.      -100.3833n    1.4515u -100.4366n    1.4523u -106.5217n
+  power      0.        10.0768n    6.1102u   10.0875n    6.1167u   11.3469n
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:r2       8:r1       8:r2      
+  r value    2.9000x    1.0000x    2.9000x
+  v drop     4.4669  -100.3833m    4.2095 
+  current    1.5403u -100.3833n    1.4515u
+  power      6.8804u   10.0768n    6.1102u
+
+
+ **** voltage-controlled current sources
+
+
+ subckt     xp.xota    xl.xota    xq.xota    xt.xota 
+ element  5:g1       6:g1       7:g1       8:g1      
+  v drop     4.2095     4.2117     4.4669     4.2095 
+  current   -1.4515u   -1.4523u   -1.5403u   -1.4515u
+
+
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.0891    -3.0891 
+  current  -15.3952u    3.0891u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt        
+ element  1:mpass    2:mpass    3:mpass    4:mpass   
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114.
+ region     Saturati   Saturati   Saturati   Saturati
+  id        -1.0154m   -1.0000m  -15.3283u   -1.0154m
+  ibs        0.         0.         0.         0.     
+  ibd       26.0516f   26.0531f   26.2274f   26.0516f
+  vgs     -790.5281m -788.2936m -533.1189m -790.5281m
+  vds       -1.9108    -1.9109    -1.9237    -1.9108 
+  vbs        0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m
+  vdsat   -293.4437m -291.2092m  -36.0345m -293.4437m
+  vod     -293.4437m -291.2092m  -36.0345m -293.4437m
+  beta      23.5839m   23.5841m   23.6094m   23.5839m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m
+  gm         6.9205m    6.8679m  850.7543u    6.9205m
+  gds       85.2500u   83.9566u    1.2855u   85.2500u
+  gmb        2.3258m    2.3081m  285.9186u    2.3258m
+  cdtot      1.0161p    1.0161p    1.0149p    1.0161p
+  cgtot      2.0609p    2.0611p    2.1966p    2.0609p
+  cstot      2.6302p    2.6302p    2.6302p    2.6302p
+  cbtot      1.6444p    1.6446p    1.7789p    1.6444p
+  cgs        1.6267p    1.6267p    1.6267p    1.6267p
+  cgd      404.6879f  404.6881f  404.7195f  404.6879f
+
+
+
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+
+   *** parameter il_ac =    1.000E-03 ***
+
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.5496  0:fb_p    =   1.5496  0:fb_q    =   1.5435 
+ +0:fb_t    =   1.5496  0:inj     =   0.      0:lp_l    =   3.0891 
+ +0:sense_l =   3.0891  0:t_l     =  -3.0891  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.0891  0:vout_p  =   3.0892  0:vout_q  =   3.0763 
+ +0:vout_t  =   3.0892  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.2095 
+ +1:gate    =   4.2095  2:cz      =   4.2117  2:gate    =   4.2117 
+ +3:cz      =   4.4669  3:gate    =   4.4669  4:cz      =   4.2095 
+ +4:gate    =   4.2095 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current   -1.0000m   -1.0154m  -15.3283u   -1.0154m  -15.3952u -100.4366n
+  power      5.0000m    5.0770m   76.6413u    5.0770m    0.       165.7203n
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current -100.3833n -106.5217n -100.3833n
+  power    165.6324n  175.7608n  165.6324n
+
+     total voltage source power dissipation=   15.2313m       watts
+
+
+
+ **** current sources
+
+ subckt                                              
+ element  0:il_p     0:il_l     0:il_q     0:il_t    
+  volts      3.0892     3.0891     3.0763     3.0892 
+  current    1.0000m    1.0000m    0.         1.0000m
+  power     -3.0892m   -3.0891m    0.        -3.0892m
+
+
+     total current source power dissipation=  -9.2675m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.5396     1.5496     0.         1.5395     1.5496     1.5328 
+  current   15.3958u   15.4962u    0.        15.3952u   15.4956u   15.3283u
+  power     23.7030u   24.0131u    0.        23.7012u   24.0115u   23.4956u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.5435     1.5396     1.5496     0.      -888.1784a    0.     
+  current   15.4348u   15.3958u   15.4962u    0.        -1.2120a    0.     
+  power     23.8233u   23.7030u   24.0131u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:r1       5:r2       6:r1       6:r2       7:r1      
+  r value  732.8000     1.0000x    2.9000x    1.0000x    2.9000x    1.0000x
+  v drop     0.      -100.3833m    4.2095  -100.4366m    4.2117  -106.5217m
+  current    0.      -100.3833n    1.4515u -100.4366n    1.4523u -106.5217n
+  power      0.        10.0768n    6.1102u   10.0875n    6.1167u   11.3469n
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:r2       8:r1       8:r2      
+  r value    2.9000x    1.0000x    2.9000x
+  v drop     4.4669  -100.3833m    4.2095 
+  current    1.5403u -100.3833n    1.4515u
+  power      6.8804u   10.0768n    6.1102u
+
+
+ **** voltage-controlled current sources
+
+
+ subckt     xp.xota    xl.xota    xq.xota    xt.xota 
+ element  5:g1       6:g1       7:g1       8:g1      
+  v drop     4.2095     4.2117     4.4669     4.2095 
+  current   -1.4515u   -1.4523u   -1.5403u   -1.4515u
+
+
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.0891    -3.0891 
+  current  -15.3952u    3.0891u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt        
+ element  1:mpass    2:mpass    3:mpass    4:mpass   
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114.
+ region     Saturati   Saturati   Saturati   Saturati
+  id        -1.0154m   -1.0000m  -15.3283u   -1.0154m
+  ibs        0.         0.         0.         0.     
+  ibd       26.0516f   26.0531f   26.2274f   26.0516f
+  vgs     -790.5281m -788.2936m -533.1189m -790.5281m
+  vds       -1.9108    -1.9109    -1.9237    -1.9108 
+  vbs        0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m
+  vdsat   -293.4437m -291.2092m  -36.0345m -293.4437m
+  vod     -293.4437m -291.2092m  -36.0345m -293.4437m
+  beta      23.5839m   23.5841m   23.6094m   23.5839m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m
+  gm         6.9205m    6.8679m  850.7543u    6.9205m
+  gds       85.2500u   83.9566u    1.2855u   85.2500u
+  gmb        2.3258m    2.3081m  285.9186u    2.3258m
+  cdtot      1.0161p    1.0161p    1.0149p    1.0161p
+  cgtot      2.0609p    2.0611p    2.1966p    2.0609p
+  cstot      2.6302p    2.6302p    2.6302p    2.6302p
+  cbtot      1.6444p    1.6446p    1.7789p    1.6444p
+  cgs        1.6267p    1.6267p    1.6267p    1.6267p
+  cgd      404.6879f  404.6881f  404.7195f  404.6879f
+
+
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ g_1k= -25.8055 
+ g_1meg= -72.8488m
+ psrr_1k=  25.8055 
+ psrr_1meg=  72.8488m
+ t0_db=  64.2006 
+ f_ugf= 136.6067k
+ ph_ugf=  90.1292 
+ pm= 270.1292 
+ gate_db=  25.9453 
+ fb_db=  -6.4444 
+ aota_db=  32.3897 
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+
+   *** parameter il_ac =    1.000E-02 ***
+
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.5646  0:fb_p    =   1.5646  0:fb_q    =   1.5435 
+ +0:fb_t    =   1.5496  0:inj     =   0.      0:lp_l    =   3.1207 
+ +0:sense_l =   3.1207  0:t_l     =  -3.1207  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.1207  0:vout_p  =   3.1207  0:vout_q  =   3.0763 
+ +0:vout_t  =   3.0892  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   3.5801 
+ +1:gate    =   3.5801  2:cz      =   3.5808  2:gate    =   3.5808 
+ +3:cz      =   4.4669  3:gate    =   4.4669  4:cz      =   4.2095 
+ +4:gate    =   4.2095 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vin_l    0:vin_p    0:vin_q    0:vin_t    0:vinj     0:vref_l  
+  volts      5.0000     5.0000     5.0000     5.0000     0.         1.6500 
+  current  -10.0000m  -10.0156m  -15.3283u   -1.0154m  -15.5607u  -85.3915n
+  power     50.0000m   50.0778m   76.6413u    5.0770m    0.       140.8960n
+
+ subckt                                   
+ element  0:vref_p   0:vref_q   0:vref_t  
+  volts      1.6500     1.6500     1.6500 
+  current  -85.3744n -106.5217n -100.3833n
+  power    140.8677n  175.7608n  165.6324n
+
+     total voltage source power dissipation=  105.2320m       watts
+
+
+
+ **** current sources
+
+ subckt                                              
+ element  0:il_p     0:il_l     0:il_q     0:il_t    
+  volts      3.1207     3.1207     3.0763     3.0892 
+  current   10.0000m   10.0000m    0.         1.0000m
+  power    -31.2071m  -31.2068m    0.        -3.0892m
+
+
+     total current source power dissipation= -65.5031m       watts
+
+ **** resistors
+
+ subckt                                                                    
+ element  0:rtop_p   0:rbot_p   0:rbrk     0:rtop_l   0:rbot_l   0:rtop_q  
+  r value  100.0000k  100.0000k    1.0000g  100.0000k  100.0000k  100.0000k
+  v drop     1.5561     1.5646     0.         1.5561     1.5646     1.5328 
+  current   15.5609u   15.6463u    0.        15.5607u   15.6461u   15.3283u
+  power     24.2141u   24.4805u    0.        24.2135u   24.4800u   23.4956u
+
+ subckt                                    xp         xl         xq        
+ element  0:rbot_q   0:rtop_t   0:rbot_t   1:rz       2:rz       3:rz      
+  r value  100.0000k  100.0000k  100.0000k  732.8000   732.8000   732.8000 
+  v drop     1.5435     1.5396     1.5496     0.       444.0892a    0.     
+  current   15.4348u   15.3958u   15.4962u    0.       6.060e-19    0.     
+  power     23.8233u   23.7030u   24.0131u    0.         0.         0.     
+
+ subckt   xt         xp.xota    xp.xota    xl.xota    xl.xota    xq.xota   
+ element  4:rz       5:r1       5:r2       6:r1       6:r2       7:r1      
+  r value  732.8000     1.0000x    2.9000x    1.0000x    2.9000x    1.0000x
+  v drop     0.       -85.3744m    3.5801   -85.3915m    3.5808  -106.5217m
+  current    0.       -85.3744n    1.2345u  -85.3915n    1.2348u -106.5217n
+  power      0.         7.2888n    4.4197u    7.2917n    4.4214u   11.3469n
+
+ subckt   xq.xota    xt.xota    xt.xota   
+ element  7:r2       8:r1       8:r2      
+  r value    2.9000x    1.0000x    2.9000x
+  v drop     4.4669  -100.3833m    4.2095 
+  current    1.5403u -100.3833n    1.4515u
+  power      6.8804u   10.0768n    6.1102u
+
+
+ **** voltage-controlled current sources
+
+
+ subckt     xp.xota    xl.xota    xq.xota    xt.xota 
+ element  5:g1       6:g1       7:g1       8:g1      
+  v drop     3.5801     3.5808     4.4669     4.2095 
+  current   -1.2345u   -1.2348u   -1.5403u   -1.4515u
+
+
+
+
+ **** voltage-controlled voltage sources
+
+
+ subckt                        
+ element  0:esense   0:et      
+  volts      3.1207    -3.1207 
+  current  -15.5607u    3.1207u
+
+
+
+
+
+ **** mosfets
+
+
+ subckt   xp         xl         xq         xt        
+ element  1:mpass    2:mpass    3:mpass    4:mpass   
+ model    0:pmos114. 0:pmos114. 0:pmos114. 0:pmos114.
+ region     Saturati   Saturati   Saturati   Saturati
+  id       -10.0156m  -10.0000m  -15.3283u   -1.0154m
+  ibs        0.         0.         0.         0.     
+  ibd       25.6219f   25.6224f   26.2274f   26.0516f
+  vgs       -1.4199    -1.4192  -533.1189m -790.5281m
+  vds       -1.8793    -1.8793    -1.9237    -1.9108 
+  vbs        0.         0.         0.         0.     
+  vth     -497.0844m -497.0844m -497.0844m -497.0844m
+  vdsat   -922.8266m -922.1081m  -36.0345m -293.4437m
+  vod     -922.8266m -922.1081m  -36.0345m -293.4437m
+  beta      23.5215m   23.5216m   23.6094m   23.5839m
+  gam eff  600.0000m  600.0000m  600.0000m  600.0000m
+  gm        21.7063m   21.6894m  850.7543u    6.9205m
+  gds      843.1113u  841.7989u    1.2855u   85.2500u
+  gmb        7.2950m    7.2893m  285.9186u    2.3258m
+  cdtot      1.0190p    1.0190p    1.0149p    1.0161p
+  cgtot      2.0411p    2.0411p    2.1966p    2.0609p
+  cstot      2.6302p    2.6302p    2.6302p    2.6302p
+  cbtot      1.6277p    1.6277p    1.7789p    1.6444p
+  cgs        1.6267p    1.6267p    1.6267p    1.6267p
+  cgd      404.6105f  404.6106f  404.7195f  404.6879f
+
+
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ g_1k= -25.5686 
+ g_1meg= -46.4347m
+ psrr_1k=  25.5686 
+ psrr_1meg=  46.4347m
+ t0_db=  54.2212 
+ f_ugf= 132.4196k
+ ph_ugf=  90.3079 
+ pm= 270.3079 
+ gate_db=  26.0004 
+ fb_db=  -6.4444 
+ aota_db=  32.4448 
+ **info** dc convergence successful at Newton-Raphson method 
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:fb_l    =   1.5496  0:fb_p    =   1.5496  0:fb_q    =   1.5435 
+ +0:fb_t    =   1.5496  0:inj     =   0.      0:lp_l    =   3.0891 
+ +0:sense_l =   3.0891  0:t_l     =  -3.0891  0:vin_l   =   5.0000 
+ +0:vin_p   =   5.0000  0:vin_q   =   5.0000  0:vin_t   =   5.0000 
+ +0:vout_l  =   3.0891  0:vout_p  =   3.0892  0:vout_q  =   3.0763 
+ +0:vout_t  =   3.0892  0:vref_l  =   1.6500  0:vref_p  =   1.6500 
+ +0:vref_q  =   1.6500  0:vref_t  =   1.6500  1:cz      =   4.2095 
+ +1:gate    =   4.2095  2:cz      =   4.2117  2:gate    =   4.2117 
+ +3:cz      =   4.4669  3:gate    =   4.4669  4:cz      =   4.2095 
+ +4:gate    =   4.2095 
+
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vout_pre=   3.0892   from=   1.5000u     to=   2.0000u
+ vmin=  -6.4672     at=   5.0000u
+             from=   2.0000u    to=   5.0000u
+ vmax=  -6.0910     at=   5.0264u
+             from=   5.0000u    to=   8.0000u
+ vout_post= -69.3156   from=   7.5000u     to=   8.0000u
+ dv_under=   9.5564 
+ dv_over=  63.2246 
+ dv_tr=  72.7810 
+
+          ***** job concluded
+1****** HSPICE -- I-2013.12-SP2 64-BIT (May 27 2014) RHEL64 ******              
+ ******  
+ * ee114/214a final project: ldo regulator testbench
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+  
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: QEMU Virtual CPU version 2.5+
+ cpu MHz	: 2294.608
+  
+ OS:
+ Linux version 4.18.0-553.166.1.el8_10.x86_64 (mockbuild@hou1-build-x86-01.releng.rockylinux.org) (gcc version 8.5.0 20210514 (Red Hat 8.5.0-28) (GCC)) #1 SMP Wed Sep 23 16:00:15 UTC 2026
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    16
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      29 # elements   =      62
+  # resistors   =      22 # capacitors =      17 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       4 # vcvs        =       2
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       9
+  # curr_srcs   =       4 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       4 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          22
+  dc sweep           0.00         101         206
+  ac analysis        0.05        1802        1802
+  transient          0.01       16001         294         113 rev=        10
+  readin             0.01
+  errchk             0.01
+  setup              0.00
+  output             0.00
+
+
+           peak memory used        172.83 megabytes
+           total cpu time            0.09 seconds
+           total elapsed time        2.60 seconds
+           job started at     16:47:39 11/29/2026
+           job ended   at     16:47:42 11/29/2026
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        1.86(s)

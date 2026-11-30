@@ -17,7 +17,7 @@ Vref vref 0 1.65
 
 Voln volinn 0 1.65
 
-.param idx=52.5 idxmax=100
+.param idx=52 idxmax=100
 XolhiZ vref volinn volouthiZ vdd 0 ota
 XolloZ vref volinn voloutloZ vdd 0 ota
 Iol volouthiZ 0 '10u*idx/idxmax'
@@ -26,10 +26,12 @@ Vol voloutloZ 0 '5*idx/idxmax'
 .op
 
 .dc Voln 0 3.3 0.05 SWEEP idx LIN 'idxmax+1' 0 'idxmax'
-.probe DC V(volouthiZ) I(Vol)
+.probe DC V(volouthiZ) I(Vol) Gm=deriv('-I(Vol)')
 
-.ac DEC 10 0.1k 10meg SWEEP idx LIN 'idxmax+1' 0 'idxmax'
+.ac DEC 10 0.1k 10meg SWEEP idx LIN 'idxmax/10+1' 0 'idxmax'
 .probe AC VDB(volouthiZ) IDB(Vol)
+.meas AC psrr0 MIN vdb(volouthiZ)
+.meas AC f3dB when vdb(volouthiZ)='psrr0+3'
 
 .option post=1
 

@@ -8,22 +8,7 @@
 * TODO: Enter your LDO design here
 **********************************************************************
 
-* Placeholder values, can delete
-.param wpass=4800u lpass=1u
-.param cc=5p rz=.7328k
-
-* OTA
-* Replace this placeholder with your transistor-level OTA
-.inc './ota.sp'
-
-* Top-level LDO
-* Note: The OTA output node must stay named "gate" 
-.subckt ldo vin vref vfb vout gnd
-Xota vfb vref gate vin gnd ota
-Mpass vout gate vin vin pmos114 w='wpass' l='lpass'
-Rz gate cz 'rz'
-Cc cz vout 'cc'
-.ends ldo
+.inc './ldo.sp'
 
 
 **********************************************************************
