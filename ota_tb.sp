@@ -18,10 +18,14 @@ Vref vref 0 1.65
 Voln volinn 0 1.65
 
 .param idx=52 idxmax=100
-XolhiZ vref volinn volouthiZ vdd 0 ota_2
-XolloZ vref volinn voloutloZ vdd 0 ota_2
+.param ccmp=1.6p
+XolhiZ vref volinn volouthiZ float1 vdd 0 ota
+XolloZ vref volinn voloutloZ float2 vdd 0 ota
 Iol volouthiZ 0 '10u*idx/idxmax'
 Vol voloutloZ 0 '5*idx/idxmax'
+
+C1 float1 0 'ccmp'
+C2 float2 0 'ccmp'
 
 .op
 
