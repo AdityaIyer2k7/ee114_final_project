@@ -18,8 +18,8 @@ Vref vref 0 1.65
 Voln volinn 0 1.65
 
 .param idx=52 idxmax=100
-XolhiZ vref volinn volouthiZ vdd 0 ota
-XolloZ vref volinn voloutloZ vdd 0 ota
+XolhiZ vref volinn volouthiZ vdd 0 ota_2
+XolloZ vref volinn voloutloZ vdd 0 ota_2
 Iol volouthiZ 0 '10u*idx/idxmax'
 Vol voloutloZ 0 '5*idx/idxmax'
 
