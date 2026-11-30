@@ -2,51 +2,47 @@
 
 .inc '/afs/ir.stanford.edu/class/ee114/hspice/ee114_hspice.sp'
 
-Vsup vdd 0 5
+Vdd vdd 0 5
+Vfb vfb 0 1.65
+V2u v2u 0 0.7
 
 
 
-.subckt test1 vdd gnd
-Il1 vdp gnd 10u
-MP1 vdp vdp vdd vdd pmos114 w=18u l=1u
-.ends test1
+.subckt protection vref2u vfb out vdd gnd wref=2u lref=1u
+MPr4 vpr4 vpr4    vdd  vdd  pmos114 w=2u     l=3u
+MPr3 vpr3 vpr3    vpr4 vpr4 pmos114 w=2u     l=3u
+MPr2 vpr2 vpr2    vpr3 vpr3 pmos114 w=2u     l=3u
+MPr1 vpr1 vpr1    vpr2 vpr2 pmos114 w=2u     l=2u
+MNr1 vpr1 vref2u  gnd  gnd nmos114 w='wref' l='lref'
+.connect vgpr vpr2
+.connect vgnr vpr1
+* vgpr is 2.246V, vgnr is 0.934V
 
+* Pull low side
+MPlo vgnlo vfb   vgpr vgpr pmos114 w=9u  l=1u
+MNlo out   vgnlo gnd  gnd  nmos114 w=28u l=1u
+MNrL vgnlo vgnlo gnd  gnd  nmos114 w=2u  l=4u
 
+* Pull high side
+MNhi vgphi vfb   vgnr  gnd nmos114 w=9u  l=2u
+MPhi out   vgphi vdd   vdd pmos114 w=56u l=1u
+MPrL vgphi vgphi vdd   vdd pmos114 w=2u  l=2u
 
-.subckt ota inp inn out vdd gnd
-* Current mirrors
-Il2 vdd vgn 10u
-MNr1 vgn vgn gnd gnd nmos114 w=2u l=1u
-MNr2 vdni vgn gnd gnd nmos114 w=2u l=1u
+.ends protection
 
-* IO lines (each line should pass 5u~6u amps)
-MPi1 vgpi1 vgpi1 vdd  vdd pmos114 w=8u l=1u
-MNi1 vgpi1 inp   vdni gnd nmos114 w=3u l=1u
-MPi2 vgpi2 vgpi2 vdd  vdd pmos114 w=8u l=1u
-MNi2 vgpi2 inn   vdni gnd nmos114 w=3u l=1u
+IhiZn vhiZn 0 -50u
+XhiZn v2u   vfb vhiZn vdd 0 protection
 
-* Output lines (output line needs high I, so ref line needs small AR)
-MPo1 vdpo1 vgpi1 vdd vdd pmos114 w=2u l=1u
-Rsnso1 vdpo1 vgno1 1m
-MNo1 vgno1 vgno1 gnd gnd nmos114 w=2u l=1u
+IhiZp vhiZp 0 50u
+XhiZp v2u   vfb vhiZp vdd 0 protection
 
-MPo2 vdpo2 vgpi2 vdd vdd pmos114 w=8u l=1u
-Rsnso2 vdpo2 vdno2 1m
-MNo2 vdno2 vgno1 gnd gnd nmos114 w=8u l=1u
-.connect vdpo2 out
-.ends ota
-
-
-
-Vp inp gnd 1.65
-Vn inn gnd 1.65
-RL out 0 100k
-
-X1 inp inn out vdd gnd ota
+Vmid  vmid 0    1.65
+Rload vloZ vmid 100k
+XloZ  v2u  vfb  vloZ vdd 0 protection
 
 .op
-.dc Vp 1 5 0.1
-.probe DC I(X1.Rsnso1) I(X1.Rsnso2)
+.dc Vfb 0 3.3 0.01
+.probe DC V(vhiZn) I(IhiZn) I(Rload) V(vloZ)
 
 .option post nomod
 

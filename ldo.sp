@@ -10,7 +10,7 @@
 
 * Top-level LDO
 .subckt ldo vin vref vfb vout gnd
-Xota vfb vref gate cmp vin gnd ota
+Xota  vfb vref gate cmp vin gnd ota
 Mpass vout gate vin vin pmos114 w='wpass' l='lpass'
 Rz   gate cz  'rz'
 Cc   cz vout  'cc'

@@ -10,13 +10,14 @@
  lic:  
  lic: FLEXlm: v10.9.8 
  lic: USER:   iaditya              HOSTNAME: caddy06.stanford.edu 
- lic: HOSTID:                      PID:      2276281 
+ lic: HOSTID:                      PID:      2419485 
  lic: Using FLEXlm license file: 
  lic: 27000@cadlic0 
  lic: Checkout 1 hspice 
  lic: License/Maintenance for hspice will expire on 07-dec-2026/2026.03 
- lic: 1(in_use)/50(total) FLOATING license(s) on SERVER 27000@cadlic0 
+ lic: 2(in_use)/50(total) FLOATING license(s) on SERVER 27000@cadlic0 
  lic:   
+ **warning** (././ota.sp:74)'.end' can not exist in include/lib files, ignored
 
  **warning**  runlvl smaller than 5, reset to 5  when accurate turned on
 ** warning ** duplicate temperature    27.0     is defined in .temp. Only the first one will be used.
@@ -1158,22 +1159,22 @@
   ******  Runtime Statistics (seconds)  ******
 
   analysis           time    # points   tot. iter  conv.iter
-  op point           0.02           1          24
-  dc sweep           0.01         101         207
-  ac analysis        0.05        1802        1802
+  op point           0.01           1          24
+  dc sweep           0.00         101         207
+  ac analysis        0.06        1802        1802
   transient          0.01       16001         208          83 rev=         4
-  readin             0.01
-  errchk             0.01
-  setup              0.00
+  readin             0.02
+  errchk             0.00
+  setup              0.01
   output             0.00
 
 
            peak memory used        172.83 megabytes
            total cpu time            0.11 seconds
-           total elapsed time        2.05 seconds
-           job started at     21:39:02 11/29/2026
-           job ended   at     21:39:04 11/29/2026
+           total elapsed time        1.56 seconds
+           job started at     11:00:36 11/30/2026
+           job ended   at     11:00:37 11/30/2026
 
 
  lic: Release hspice token(s) 
- lic: total license checkout elapse time:        1.43(s)
+ lic: total license checkout elapse time:        1.08(s)

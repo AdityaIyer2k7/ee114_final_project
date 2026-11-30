@@ -41,4 +41,35 @@ MPm2 vdpm2 vgpm vdd   vdd   pmos114 w='wpm' l='lpm'
 MPc2 out   vgpc vdpm2 vdpm2 pmos114 w='wpc' l='lpc'
 
 Cff  vdd cmp 'cff'
+
+* Xprot vgnr inp out vdd gnd protection wref=4u lref=5u
 .ends ota
+
+
+
+.subckt protection vref2u vfb out vdd gnd wref=2u lref=1u
+MPr4 vpr4 vpr4    vdd  vdd  pmos114 w=2u     l=3u
+MPr3 vpr3 vpr3    vpr4 vpr4 pmos114 w=2u     l=3u
+MPr2 vpr2 vpr2    vpr3 vpr3 pmos114 w=2u     l=3u
+MPr1 vpr1 vpr1    vpr2 vpr2 pmos114 w=2u     l=10u
+MNr1 vpr1 vref2u  gnd  gnd nmos114 w='wref' l='lref'
+.connect vgpr vpr2
+.connect vgnr vpr1
+* vgpr is 2.246V, vgnr is 0.934V
+
+* Pull low side
+MPlo vgnlo vfb   vgpr vgpr pmos114 w=9u  l=1u
+MNlo out   vgnlo gnd  gnd  nmos114 w=28u l=1u
+MNrL vgnlo vgnlo gnd  gnd  nmos114 w=2u  l=4u
+
+* Pull high side
+MNhi vgphi vfb   vgnr  gnd nmos114 w=9u  l=2u
+MPhi out   vgphi vdd   vdd pmos114 w=56u l=1u
+MPrL vgphi vgphi vdd   vdd pmos114 w=2u  l=2u
+
+.ends protection
+
+
+
+.end
+
